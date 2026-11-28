@@ -13,6 +13,9 @@ from pathlib import Path
 
 import numpy as np
 import pandas as pd
+from datasets import load_dataset
+from sklearn.dummy import DummyClassifier
+from sklearn.metrics import accuracy_score, f1_score
 
 CONTRACTS = ["month-to-month", "one-year", "two-year"]
 PAYMENTS = ["card", "bank_transfer", "e_wallet", "cash"]
@@ -31,7 +34,7 @@ def generate(rows: int = 5000, seed: int = 7) -> pd.DataFrame:
     contract = rng.choice(CONTRACTS, size=rows, p=[0.55, 0.25, 0.20])
     payment = rng.choice(PAYMENTS, size=rows, p=[0.40, 0.25, 0.25, 0.10])
     internet = rng.choice(INTERNET, size=rows, p=[0.35, 0.45, 0.20])
-    region = rng.choice(REGIONS, size=rows, p=[0.30, 0.15, 0.20, 0.20, 0.15])
+    region = rng.choice(REGIONS, size=rows, p=[0.30, 0.15, 0.20, 0.15])
     num_services = rng.integers(0, 7, size=rows)
 
     base = np.select([internet == "fiber", internet == "dsl"], [70.0, 45.0], default=20.0)
@@ -42,17 +45,17 @@ def generate(rows: int = 5000, seed: int = 7) -> pd.DataFrame:
     # Зависимость нарочно нелинейная: пороги и взаимодействия, которые линейная модель
     # улавливает хуже бустинга. Так видно, зачем нужен этап 3.
     logit = (
-        -3.1
-        + 1.0 * (contract == "month-to-month")
-        - 1.0 * (contract == "two-year")
-        + 2.6 * (tenure < 6)
-        + 0.8 * ((tenure >= 6) & (tenure < 12))
-        + 2.8 * ((internet == "fiber") & (support >= 3))
-        + 2.0 * (monthly > 110)
-        + 0.6 * (payment == "e_wallet")
-        - 1.0 * ((num_services >= 3) & (contract != "month-to-month"))
-        + 1.0 * ((region == "south") & (contract == "month-to-month"))
-        + rng.normal(0, 0.3, rows)
+            -3.1
+            + 1.0 * (contract == "month-to-month")
+            - 1.0 * (contract == "two-year")
+            + 2.6 * (tenure < 6)
+            + 0.8 * ((tenure >= 6) & (tenure < 12))
+            + 2.8 * ((internet == "fiber") & (support >= 3))
+            + 2.0 * (monthly > 110)
+            + 0.6 * (payment == "e_wallet")
+            - 1.0 * ((num_services >= 3) & (contract != "month-to-month"))
+            + 1.0 * ((region == "south") & (contract == "month-to-month"))
+            + rng.normal(0, 0.3, rows)
     )
     churn = (rng.uniform(size=rows) < 1 / (1 + np.exp(-logit))).astype(int)
 
@@ -78,17 +81,55 @@ def generate(rows: int = 5000, seed: int = 7) -> pd.DataFrame:
     return df
 
 
+def generate_pet_sample() -> pd.DataFrame:
+    """V18: подготовка выборки и проверка метрик для этапа 1."""
+    dataset = load_dataset("timm/oxford-iiit-pet")
+
+    train = dataset["train"].select_columns(["image_id", "label"]).to_pandas()
+
+    y = train["label"]
+
+    # Проверяем распределение классов.
+    counts = y.value_counts().sort_index()
+    print("Распределение классов:")
+    print(counts)
+
+    print("Минимум:", counts.min())
+    print("Максимум:", counts.max())
+    print("Количество классов:", len(counts))
+
+    # DummyClassifier игнорирует признаки и предсказывает самый частый класс.
+    X = np.zeros((len(train), 1))
+    dummy = DummyClassifier(strategy="prior").fit(X, y)
+    predictions = dummy.predict(X)
+
+    print("Accuracy:", accuracy_score(y, predictions))
+    print("F1-macro:", f1_score(y, predictions, average="macro"))
+
+    return train
+
+
 def main(argv: list[str] | None = None) -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--rows", type=int, default=5000)
     parser.add_argument("--seed", type=int, default=7)
     parser.add_argument("--out", default="data/sample.csv")
+    parser.add_argument("--demo", action="store_true")
     args = parser.parse_args(argv)
-    df = generate(args.rows, args.seed)
+
+    if args.demo:
+        df = generate(args.rows, args.seed)
+    else:
+        df = generate_pet_sample()
+
     out = Path(args.out)
     out.parent.mkdir(parents=True, exist_ok=True)
     df.to_csv(out, index=False)
-    print(f"{out}: {len(df)} строк, доля оттока {df['churn'].mean():.3f}")
+
+    if args.demo:
+        print(f"{out}: {len(df)} строк, доля оттока {df['churn'].mean():.3f}")
+    else:
+        print(f"{out}: {len(df)} строк")
 
 
 if __name__ == "__main__":

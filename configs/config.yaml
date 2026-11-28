@@ -2,43 +2,44 @@
 # поменяли датасет — поменяйте значения здесь, а не в коде.
 
 project:
-  name: churn-demo
-  # Номер и название варианта из lab.md, например "V04 Bank Marketing".
-  # "demo" — встроенный синтетический датасет шаблона, сдавать на нём нельзя.
-  variant: demo
-  # classic — табличные/CV/NLP-модели; llm — LLM-трек (RAG + evals), см. lab.md
+  name: pet-breed-classifier
+  # Вариант V18 — определение породы животного по фотографии.
+  variant: V18 Oxford-IIIT Pet
+  # Классическое машинное обучение и компьютерное зрение.
   track: classic
   seed: 42
 
 data:
-  # Полный датасет: не коммитится (см. .gitignore), скачивается скриптом или по инструкции из docs/data_card.md
+  # Полный датасет Oxford-IIIT Pet не коммитится (см. .gitignore),
+  # скачивается с Hugging Face: timm/oxford-iiit-pet.
   full_path: data/raw/dataset.csv
-  # Маленькая выборка (до 5 МБ) для CI и тестов. Коммитится.
+  # Выборка из 3680 записей для CI и тестов (до 5 МБ). Коммитится.
   sample_path: data/sample.csv
-  id_column: customer_id
-  target: churn
-  # Колонка времени: нужна для временного разбиения и для мониторинга. null, если её нет.
-  time_column: signup_date
-  # Колонка групп (например, user_id), чтобы один объект не попал и в train, и в test. null, если нет.
+  # Уникальный идентификатор изображения.
+  id_column: image_id
+  # Целевая переменная — номер породы животного от 0 до 36.
+  target: label
+  # Временная колонка в датасете отсутствует.
+  time_column: null
+  # Идентификаторы отдельных животных отсутствуют.
   group_column: null
-  # Колонки, которые нельзя давать модели: утечки, идентификаторы, персональные данные
-  drop_columns: []
+  # Дополнительные колонки для исключения отсутствуют.
+  drop_columns: [ ]
 
 task:
-  # binary | multiclass | regression
-  type: binary
-  positive_label: 1
-  # порог для перевода вероятности в класс (бинарная классификация)
-  decision_threshold: 0.5
+  # Многоклассовая классификация 37 пород кошек и собак.
+  type: multiclass
+  # Положительный класс отсутствует, поскольку классов больше двух.
+  positive_label: null
+  # Порог не используется: выбирается класс с наибольшей вероятностью.
+  decision_threshold: null
 
 metric:
-  # binary: roc_auc | pr_auc | f1 | recall | precision | balanced_accuracy
   # multiclass: f1_macro | accuracy | balanced_accuracy | roc_auc
-  # regression: mae | rmse | r2 | mape
-  primary: roc_auc
-  secondary: [pr_auc, f1, brier]
+  primary: f1_macro
+  secondary: [ accuracy, balanced_accuracy ]
   # Критерий успеха из этапа 1 (docs/problem.md, «Порог успеха»)
-  threshold: 0.80
+  threshold: 0.85
 
 split:
   # random | stratified | group | time
@@ -76,7 +77,7 @@ models:
   nn:
     # auto — PyTorch, если установлен (uv sync --group torch), иначе MLP из scikit-learn
     framework: auto
-    hidden: [128, 64]
+    hidden: [ 128, 64 ]
     dropout: 0.2
     lr: 0.001
     weight_decay: 0.0001
@@ -106,9 +107,9 @@ monitoring:
   reference: train
   # Симуляция сдвига для отчёта о дрейфе: применяется к test-части
   shift:
-    - {column: monthly_charges, kind: scale, factor: 1.25}
-    - {column: support_calls, kind: add, value: 2}
-    - {column: contract, kind: set_share, value: month-to-month, share: 0.75}
+    - { column: monthly_charges, kind: scale, factor: 1.25 }
+    - { column: support_calls, kind: add, value: 2 }
+    - { column: contract, kind: set_share, value: month-to-month, share: 0.75 }
   alerts:
     drift_share: 0.3        # доля «уплывших» колонок, после которой поднимаем тревогу
     metric_drop: 0.05       # падение основной метрики, после которого переобучаем
