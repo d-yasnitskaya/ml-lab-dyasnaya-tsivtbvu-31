@@ -13,6 +13,7 @@ from pathlib import Path
 
 import numpy as np
 import pandas as pd
+import yaml
 from datasets import load_dataset
 from sklearn.dummy import DummyClassifier
 from sklearn.metrics import accuracy_score, f1_score
@@ -130,6 +131,129 @@ def main(argv: list[str] | None = None) -> None:
         print(f"{out}: {len(df)} строк, доля оттока {df['churn'].mean():.3f}")
     else:
         print(f"{out}: {len(df)} строк")
+
+
+def check_image_features():
+    from mlproject.features import load_image_model, extract_image_features
+
+    dataset = load_dataset("timm/oxford-iiit-pet")
+    model, transform = load_image_model()
+
+    image = dataset["train"][0]["image"]
+    features = extract_image_features(image, model, transform)
+
+    print("Размер вектора:", features.shape)
+    print("Первые 10 признаков:", features[:10])
+
+
+def prepare_pet_dataset():
+    from mlproject.features import load_image_model, extract_batch_features
+
+    dataset = load_dataset("timm/oxford-iiit-pet")
+    model, transform = load_image_model()
+
+    rows = []
+    batch_size = 32
+
+    for split_name in ["train", "test"]:
+        split = dataset[split_name]
+
+        for start in range(0, len(split), batch_size):
+            batch = split[start:start + batch_size]
+
+            features = extract_batch_features(
+                batch["image"], model, transform
+            )
+
+            for i in range(len(features)):
+                row = {
+                    "image_id": batch["image_id"][i],
+                    "label": batch["label"][i],
+                    "source_split": split_name,
+                }
+
+                for j in range(len(features[i])):
+                    row[f"feature_{j}"] = features[i][j]
+
+                rows.append(row)
+
+            print(f"{split_name}: {min(start + batch_size, len(split))}/{len(split)}")
+
+    df = pd.DataFrame(rows)
+
+    out = Path("data/raw/dataset.csv")
+    out.parent.mkdir(parents=True, exist_ok=True)
+
+    df.to_csv(out, index=False, float_format="%.6f")
+
+    print(f"{out}: {len(df)} строк")
+
+    return df
+
+
+def prepare_sample():
+    df = pd.read_csv("data/raw/dataset.csv")
+
+    sample = df.groupby("label").sample(
+        n=25,
+        random_state=42
+    )
+
+    sample.to_csv(
+        "data/sample.csv",
+        index=False,
+        float_format="%.6f"
+    )
+
+    print(f"data/sample.csv: {len(sample)} строк")
+
+
+def prepare_schema():
+    columns = {
+        "image_id": {
+            "dtype": "str",
+            "nullable": False,
+            "unique": True,
+        },
+        "label": {
+            "dtype": "int",
+            "nullable": False,
+            "min": 0,
+            "max": 36,
+        },
+        "source_split": {
+            "dtype": "category",
+            "nullable": False,
+            "allowed": ["train", "test"],
+        },
+    }
+
+    for i in range(512):
+        columns[f"feature_{i}"] = {
+            "dtype": "float",
+            "nullable": False,
+            "min": 0,
+        }
+
+    schema = {
+        "columns": columns,
+        "table": {"min_rows": 200},
+    }
+
+    with open("configs/schema.yaml", "w", encoding="utf-8") as file:
+        yaml.safe_dump(schema, file, sort_keys=False)
+
+
+def prepare_config():
+    path = Path("configs/config.yaml")
+    text = path.read_text(encoding="utf-8")
+
+    features = "\n".join(
+        f"    - feature_{i}" for i in range(512)
+    )
+
+    text = text.replace("  numeric: []", f"  numeric:\n{features}")
+    path.write_text(text, encoding="utf-8")
 
 
 if __name__ == "__main__":

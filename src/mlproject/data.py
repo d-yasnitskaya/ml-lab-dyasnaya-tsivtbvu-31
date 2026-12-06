@@ -77,13 +77,23 @@ def split(df: pd.DataFrame, cfg: dict[str, Any]) -> dict[str, pd.DataFrame]:
     seed = cfg["project"]["seed"]
     val_size, test_size = s["val_size"], s["test_size"]
     strategy = s["strategy"]
-    if strategy == "time":
+
+    if "source_split" in df.columns:
+        # Сохраняем исходную тестовую выборку Oxford-IIIT Pet.
+        rest = df[df["source_split"] == "train"]
+        test = df[df["source_split"] == "test"]
+
+        train, val = train_test_split(
+            rest, test_size=val_size, random_state=seed,
+            stratify=rest[d["target"]]
+        )
+    elif strategy == "time":
         ordered = df.sort_values(d["time_column"], kind="stable")
         n = len(ordered)
         n_test, n_val = int(n * test_size), int(n * val_size)
         train = ordered.iloc[: n - n_val - n_test]
-        val = ordered.iloc[n - n_val - n_test : n - n_test]
-        test = ordered.iloc[n - n_test :]
+        val = ordered.iloc[n - n_val - n_test: n - n_test]
+        test = ordered.iloc[n - n_test:]
     elif strategy == "group":
         groups = df[d["group_column"]]
         gss = GroupShuffleSplit(n_splits=1, test_size=test_size, random_state=seed)
@@ -135,7 +145,7 @@ def leakage_report(splits: dict[str, pd.DataFrame], cfg: dict[str, Any]) -> dict
 
 
 def summarize(
-    splits: dict[str, pd.DataFrame], cfg: dict[str, Any], cleaning: dict[str, int], source: str
+        splits: dict[str, pd.DataFrame], cfg: dict[str, Any], cleaning: dict[str, int], source: str
 ) -> dict[str, Any]:
     target = cfg["data"]["target"]
     summary: dict[str, Any] = {

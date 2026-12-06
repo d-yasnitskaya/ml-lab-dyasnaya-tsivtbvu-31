@@ -1,24 +1,2066 @@
-# Контракт данных: какие колонки ждём, какого они типа и в каких пределах.
-# По нему работают data-тесты (tests/test_data.py) и функция mlproject.validate.validate.
-# dtype: int | float | str | category | date | bool
-# Необязательные поля: nullable (по умолчанию true), unique, min, max, allowed, max_missing (доля 0..1)
-
 columns:
-  customer_id:      {dtype: str, nullable: false, unique: true}
-  signup_date:      {dtype: date, nullable: false, min: "2015-01-01", max: "2026-12-31"}
-  tenure_months:    {dtype: int, nullable: false, min: 0, max: 240}
-  monthly_charges:  {dtype: float, nullable: false, min: 0, max: 1000}
-  total_charges:    {dtype: float, min: 0, max: 300000, max_missing: 0.05}
-  contract:         {dtype: category, nullable: false, allowed: [month-to-month, one-year, two-year]}
-  payment_method:   {dtype: category, nullable: false, allowed: [card, bank_transfer, e_wallet, cash]}
-  internet_service: {dtype: category, nullable: false, allowed: [dsl, fiber, none]}
-  region:           {dtype: category, nullable: false, allowed: [center, north, south, east, west]}
-  support_calls:    {dtype: int, nullable: false, min: 0, max: 100}
-  num_services:     {dtype: int, nullable: false, min: 0, max: 20}
-  churn:            {dtype: int, nullable: false, allowed: [0, 1]}
-
-# Общие ограничения на таблицу
+  image_id:
+    dtype: str
+    nullable: false
+    unique: true
+  label:
+    dtype: int
+    nullable: false
+    min: 0
+    max: 36
+  source_split:
+    dtype: category
+    nullable: false
+    allowed:
+    - train
+    - test
+  feature_0:
+    dtype: float
+    nullable: false
+    min: 0
+  feature_1:
+    dtype: float
+    nullable: false
+    min: 0
+  feature_2:
+    dtype: float
+    nullable: false
+    min: 0
+  feature_3:
+    dtype: float
+    nullable: false
+    min: 0
+  feature_4:
+    dtype: float
+    nullable: false
+    min: 0
+  feature_5:
+    dtype: float
+    nullable: false
+    min: 0
+  feature_6:
+    dtype: float
+    nullable: false
+    min: 0
+  feature_7:
+    dtype: float
+    nullable: false
+    min: 0
+  feature_8:
+    dtype: float
+    nullable: false
+    min: 0
+  feature_9:
+    dtype: float
+    nullable: false
+    min: 0
+  feature_10:
+    dtype: float
+    nullable: false
+    min: 0
+  feature_11:
+    dtype: float
+    nullable: false
+    min: 0
+  feature_12:
+    dtype: float
+    nullable: false
+    min: 0
+  feature_13:
+    dtype: float
+    nullable: false
+    min: 0
+  feature_14:
+    dtype: float
+    nullable: false
+    min: 0
+  feature_15:
+    dtype: float
+    nullable: false
+    min: 0
+  feature_16:
+    dtype: float
+    nullable: false
+    min: 0
+  feature_17:
+    dtype: float
+    nullable: false
+    min: 0
+  feature_18:
+    dtype: float
+    nullable: false
+    min: 0
+  feature_19:
+    dtype: float
+    nullable: false
+    min: 0
+  feature_20:
+    dtype: float
+    nullable: false
+    min: 0
+  feature_21:
+    dtype: float
+    nullable: false
+    min: 0
+  feature_22:
+    dtype: float
+    nullable: false
+    min: 0
+  feature_23:
+    dtype: float
+    nullable: false
+    min: 0
+  feature_24:
+    dtype: float
+    nullable: false
+    min: 0
+  feature_25:
+    dtype: float
+    nullable: false
+    min: 0
+  feature_26:
+    dtype: float
+    nullable: false
+    min: 0
+  feature_27:
+    dtype: float
+    nullable: false
+    min: 0
+  feature_28:
+    dtype: float
+    nullable: false
+    min: 0
+  feature_29:
+    dtype: float
+    nullable: false
+    min: 0
+  feature_30:
+    dtype: float
+    nullable: false
+    min: 0
+  feature_31:
+    dtype: float
+    nullable: false
+    min: 0
+  feature_32:
+    dtype: float
+    nullable: false
+    min: 0
+  feature_33:
+    dtype: float
+    nullable: false
+    min: 0
+  feature_34:
+    dtype: float
+    nullable: false
+    min: 0
+  feature_35:
+    dtype: float
+    nullable: false
+    min: 0
+  feature_36:
+    dtype: float
+    nullable: false
+    min: 0
+  feature_37:
+    dtype: float
+    nullable: false
+    min: 0
+  feature_38:
+    dtype: float
+    nullable: false
+    min: 0
+  feature_39:
+    dtype: float
+    nullable: false
+    min: 0
+  feature_40:
+    dtype: float
+    nullable: false
+    min: 0
+  feature_41:
+    dtype: float
+    nullable: false
+    min: 0
+  feature_42:
+    dtype: float
+    nullable: false
+    min: 0
+  feature_43:
+    dtype: float
+    nullable: false
+    min: 0
+  feature_44:
+    dtype: float
+    nullable: false
+    min: 0
+  feature_45:
+    dtype: float
+    nullable: false
+    min: 0
+  feature_46:
+    dtype: float
+    nullable: false
+    min: 0
+  feature_47:
+    dtype: float
+    nullable: false
+    min: 0
+  feature_48:
+    dtype: float
+    nullable: false
+    min: 0
+  feature_49:
+    dtype: float
+    nullable: false
+    min: 0
+  feature_50:
+    dtype: float
+    nullable: false
+    min: 0
+  feature_51:
+    dtype: float
+    nullable: false
+    min: 0
+  feature_52:
+    dtype: float
+    nullable: false
+    min: 0
+  feature_53:
+    dtype: float
+    nullable: false
+    min: 0
+  feature_54:
+    dtype: float
+    nullable: false
+    min: 0
+  feature_55:
+    dtype: float
+    nullable: false
+    min: 0
+  feature_56:
+    dtype: float
+    nullable: false
+    min: 0
+  feature_57:
+    dtype: float
+    nullable: false
+    min: 0
+  feature_58:
+    dtype: float
+    nullable: false
+    min: 0
+  feature_59:
+    dtype: float
+    nullable: false
+    min: 0
+  feature_60:
+    dtype: float
+    nullable: false
+    min: 0
+  feature_61:
+    dtype: float
+    nullable: false
+    min: 0
+  feature_62:
+    dtype: float
+    nullable: false
+    min: 0
+  feature_63:
+    dtype: float
+    nullable: false
+    min: 0
+  feature_64:
+    dtype: float
+    nullable: false
+    min: 0
+  feature_65:
+    dtype: float
+    nullable: false
+    min: 0
+  feature_66:
+    dtype: float
+    nullable: false
+    min: 0
+  feature_67:
+    dtype: float
+    nullable: false
+    min: 0
+  feature_68:
+    dtype: float
+    nullable: false
+    min: 0
+  feature_69:
+    dtype: float
+    nullable: false
+    min: 0
+  feature_70:
+    dtype: float
+    nullable: false
+    min: 0
+  feature_71:
+    dtype: float
+    nullable: false
+    min: 0
+  feature_72:
+    dtype: float
+    nullable: false
+    min: 0
+  feature_73:
+    dtype: float
+    nullable: false
+    min: 0
+  feature_74:
+    dtype: float
+    nullable: false
+    min: 0
+  feature_75:
+    dtype: float
+    nullable: false
+    min: 0
+  feature_76:
+    dtype: float
+    nullable: false
+    min: 0
+  feature_77:
+    dtype: float
+    nullable: false
+    min: 0
+  feature_78:
+    dtype: float
+    nullable: false
+    min: 0
+  feature_79:
+    dtype: float
+    nullable: false
+    min: 0
+  feature_80:
+    dtype: float
+    nullable: false
+    min: 0
+  feature_81:
+    dtype: float
+    nullable: false
+    min: 0
+  feature_82:
+    dtype: float
+    nullable: false
+    min: 0
+  feature_83:
+    dtype: float
+    nullable: false
+    min: 0
+  feature_84:
+    dtype: float
+    nullable: false
+    min: 0
+  feature_85:
+    dtype: float
+    nullable: false
+    min: 0
+  feature_86:
+    dtype: float
+    nullable: false
+    min: 0
+  feature_87:
+    dtype: float
+    nullable: false
+    min: 0
+  feature_88:
+    dtype: float
+    nullable: false
+    min: 0
+  feature_89:
+    dtype: float
+    nullable: false
+    min: 0
+  feature_90:
+    dtype: float
+    nullable: false
+    min: 0
+  feature_91:
+    dtype: float
+    nullable: false
+    min: 0
+  feature_92:
+    dtype: float
+    nullable: false
+    min: 0
+  feature_93:
+    dtype: float
+    nullable: false
+    min: 0
+  feature_94:
+    dtype: float
+    nullable: false
+    min: 0
+  feature_95:
+    dtype: float
+    nullable: false
+    min: 0
+  feature_96:
+    dtype: float
+    nullable: false
+    min: 0
+  feature_97:
+    dtype: float
+    nullable: false
+    min: 0
+  feature_98:
+    dtype: float
+    nullable: false
+    min: 0
+  feature_99:
+    dtype: float
+    nullable: false
+    min: 0
+  feature_100:
+    dtype: float
+    nullable: false
+    min: 0
+  feature_101:
+    dtype: float
+    nullable: false
+    min: 0
+  feature_102:
+    dtype: float
+    nullable: false
+    min: 0
+  feature_103:
+    dtype: float
+    nullable: false
+    min: 0
+  feature_104:
+    dtype: float
+    nullable: false
+    min: 0
+  feature_105:
+    dtype: float
+    nullable: false
+    min: 0
+  feature_106:
+    dtype: float
+    nullable: false
+    min: 0
+  feature_107:
+    dtype: float
+    nullable: false
+    min: 0
+  feature_108:
+    dtype: float
+    nullable: false
+    min: 0
+  feature_109:
+    dtype: float
+    nullable: false
+    min: 0
+  feature_110:
+    dtype: float
+    nullable: false
+    min: 0
+  feature_111:
+    dtype: float
+    nullable: false
+    min: 0
+  feature_112:
+    dtype: float
+    nullable: false
+    min: 0
+  feature_113:
+    dtype: float
+    nullable: false
+    min: 0
+  feature_114:
+    dtype: float
+    nullable: false
+    min: 0
+  feature_115:
+    dtype: float
+    nullable: false
+    min: 0
+  feature_116:
+    dtype: float
+    nullable: false
+    min: 0
+  feature_117:
+    dtype: float
+    nullable: false
+    min: 0
+  feature_118:
+    dtype: float
+    nullable: false
+    min: 0
+  feature_119:
+    dtype: float
+    nullable: false
+    min: 0
+  feature_120:
+    dtype: float
+    nullable: false
+    min: 0
+  feature_121:
+    dtype: float
+    nullable: false
+    min: 0
+  feature_122:
+    dtype: float
+    nullable: false
+    min: 0
+  feature_123:
+    dtype: float
+    nullable: false
+    min: 0
+  feature_124:
+    dtype: float
+    nullable: false
+    min: 0
+  feature_125:
+    dtype: float
+    nullable: false
+    min: 0
+  feature_126:
+    dtype: float
+    nullable: false
+    min: 0
+  feature_127:
+    dtype: float
+    nullable: false
+    min: 0
+  feature_128:
+    dtype: float
+    nullable: false
+    min: 0
+  feature_129:
+    dtype: float
+    nullable: false
+    min: 0
+  feature_130:
+    dtype: float
+    nullable: false
+    min: 0
+  feature_131:
+    dtype: float
+    nullable: false
+    min: 0
+  feature_132:
+    dtype: float
+    nullable: false
+    min: 0
+  feature_133:
+    dtype: float
+    nullable: false
+    min: 0
+  feature_134:
+    dtype: float
+    nullable: false
+    min: 0
+  feature_135:
+    dtype: float
+    nullable: false
+    min: 0
+  feature_136:
+    dtype: float
+    nullable: false
+    min: 0
+  feature_137:
+    dtype: float
+    nullable: false
+    min: 0
+  feature_138:
+    dtype: float
+    nullable: false
+    min: 0
+  feature_139:
+    dtype: float
+    nullable: false
+    min: 0
+  feature_140:
+    dtype: float
+    nullable: false
+    min: 0
+  feature_141:
+    dtype: float
+    nullable: false
+    min: 0
+  feature_142:
+    dtype: float
+    nullable: false
+    min: 0
+  feature_143:
+    dtype: float
+    nullable: false
+    min: 0
+  feature_144:
+    dtype: float
+    nullable: false
+    min: 0
+  feature_145:
+    dtype: float
+    nullable: false
+    min: 0
+  feature_146:
+    dtype: float
+    nullable: false
+    min: 0
+  feature_147:
+    dtype: float
+    nullable: false
+    min: 0
+  feature_148:
+    dtype: float
+    nullable: false
+    min: 0
+  feature_149:
+    dtype: float
+    nullable: false
+    min: 0
+  feature_150:
+    dtype: float
+    nullable: false
+    min: 0
+  feature_151:
+    dtype: float
+    nullable: false
+    min: 0
+  feature_152:
+    dtype: float
+    nullable: false
+    min: 0
+  feature_153:
+    dtype: float
+    nullable: false
+    min: 0
+  feature_154:
+    dtype: float
+    nullable: false
+    min: 0
+  feature_155:
+    dtype: float
+    nullable: false
+    min: 0
+  feature_156:
+    dtype: float
+    nullable: false
+    min: 0
+  feature_157:
+    dtype: float
+    nullable: false
+    min: 0
+  feature_158:
+    dtype: float
+    nullable: false
+    min: 0
+  feature_159:
+    dtype: float
+    nullable: false
+    min: 0
+  feature_160:
+    dtype: float
+    nullable: false
+    min: 0
+  feature_161:
+    dtype: float
+    nullable: false
+    min: 0
+  feature_162:
+    dtype: float
+    nullable: false
+    min: 0
+  feature_163:
+    dtype: float
+    nullable: false
+    min: 0
+  feature_164:
+    dtype: float
+    nullable: false
+    min: 0
+  feature_165:
+    dtype: float
+    nullable: false
+    min: 0
+  feature_166:
+    dtype: float
+    nullable: false
+    min: 0
+  feature_167:
+    dtype: float
+    nullable: false
+    min: 0
+  feature_168:
+    dtype: float
+    nullable: false
+    min: 0
+  feature_169:
+    dtype: float
+    nullable: false
+    min: 0
+  feature_170:
+    dtype: float
+    nullable: false
+    min: 0
+  feature_171:
+    dtype: float
+    nullable: false
+    min: 0
+  feature_172:
+    dtype: float
+    nullable: false
+    min: 0
+  feature_173:
+    dtype: float
+    nullable: false
+    min: 0
+  feature_174:
+    dtype: float
+    nullable: false
+    min: 0
+  feature_175:
+    dtype: float
+    nullable: false
+    min: 0
+  feature_176:
+    dtype: float
+    nullable: false
+    min: 0
+  feature_177:
+    dtype: float
+    nullable: false
+    min: 0
+  feature_178:
+    dtype: float
+    nullable: false
+    min: 0
+  feature_179:
+    dtype: float
+    nullable: false
+    min: 0
+  feature_180:
+    dtype: float
+    nullable: false
+    min: 0
+  feature_181:
+    dtype: float
+    nullable: false
+    min: 0
+  feature_182:
+    dtype: float
+    nullable: false
+    min: 0
+  feature_183:
+    dtype: float
+    nullable: false
+    min: 0
+  feature_184:
+    dtype: float
+    nullable: false
+    min: 0
+  feature_185:
+    dtype: float
+    nullable: false
+    min: 0
+  feature_186:
+    dtype: float
+    nullable: false
+    min: 0
+  feature_187:
+    dtype: float
+    nullable: false
+    min: 0
+  feature_188:
+    dtype: float
+    nullable: false
+    min: 0
+  feature_189:
+    dtype: float
+    nullable: false
+    min: 0
+  feature_190:
+    dtype: float
+    nullable: false
+    min: 0
+  feature_191:
+    dtype: float
+    nullable: false
+    min: 0
+  feature_192:
+    dtype: float
+    nullable: false
+    min: 0
+  feature_193:
+    dtype: float
+    nullable: false
+    min: 0
+  feature_194:
+    dtype: float
+    nullable: false
+    min: 0
+  feature_195:
+    dtype: float
+    nullable: false
+    min: 0
+  feature_196:
+    dtype: float
+    nullable: false
+    min: 0
+  feature_197:
+    dtype: float
+    nullable: false
+    min: 0
+  feature_198:
+    dtype: float
+    nullable: false
+    min: 0
+  feature_199:
+    dtype: float
+    nullable: false
+    min: 0
+  feature_200:
+    dtype: float
+    nullable: false
+    min: 0
+  feature_201:
+    dtype: float
+    nullable: false
+    min: 0
+  feature_202:
+    dtype: float
+    nullable: false
+    min: 0
+  feature_203:
+    dtype: float
+    nullable: false
+    min: 0
+  feature_204:
+    dtype: float
+    nullable: false
+    min: 0
+  feature_205:
+    dtype: float
+    nullable: false
+    min: 0
+  feature_206:
+    dtype: float
+    nullable: false
+    min: 0
+  feature_207:
+    dtype: float
+    nullable: false
+    min: 0
+  feature_208:
+    dtype: float
+    nullable: false
+    min: 0
+  feature_209:
+    dtype: float
+    nullable: false
+    min: 0
+  feature_210:
+    dtype: float
+    nullable: false
+    min: 0
+  feature_211:
+    dtype: float
+    nullable: false
+    min: 0
+  feature_212:
+    dtype: float
+    nullable: false
+    min: 0
+  feature_213:
+    dtype: float
+    nullable: false
+    min: 0
+  feature_214:
+    dtype: float
+    nullable: false
+    min: 0
+  feature_215:
+    dtype: float
+    nullable: false
+    min: 0
+  feature_216:
+    dtype: float
+    nullable: false
+    min: 0
+  feature_217:
+    dtype: float
+    nullable: false
+    min: 0
+  feature_218:
+    dtype: float
+    nullable: false
+    min: 0
+  feature_219:
+    dtype: float
+    nullable: false
+    min: 0
+  feature_220:
+    dtype: float
+    nullable: false
+    min: 0
+  feature_221:
+    dtype: float
+    nullable: false
+    min: 0
+  feature_222:
+    dtype: float
+    nullable: false
+    min: 0
+  feature_223:
+    dtype: float
+    nullable: false
+    min: 0
+  feature_224:
+    dtype: float
+    nullable: false
+    min: 0
+  feature_225:
+    dtype: float
+    nullable: false
+    min: 0
+  feature_226:
+    dtype: float
+    nullable: false
+    min: 0
+  feature_227:
+    dtype: float
+    nullable: false
+    min: 0
+  feature_228:
+    dtype: float
+    nullable: false
+    min: 0
+  feature_229:
+    dtype: float
+    nullable: false
+    min: 0
+  feature_230:
+    dtype: float
+    nullable: false
+    min: 0
+  feature_231:
+    dtype: float
+    nullable: false
+    min: 0
+  feature_232:
+    dtype: float
+    nullable: false
+    min: 0
+  feature_233:
+    dtype: float
+    nullable: false
+    min: 0
+  feature_234:
+    dtype: float
+    nullable: false
+    min: 0
+  feature_235:
+    dtype: float
+    nullable: false
+    min: 0
+  feature_236:
+    dtype: float
+    nullable: false
+    min: 0
+  feature_237:
+    dtype: float
+    nullable: false
+    min: 0
+  feature_238:
+    dtype: float
+    nullable: false
+    min: 0
+  feature_239:
+    dtype: float
+    nullable: false
+    min: 0
+  feature_240:
+    dtype: float
+    nullable: false
+    min: 0
+  feature_241:
+    dtype: float
+    nullable: false
+    min: 0
+  feature_242:
+    dtype: float
+    nullable: false
+    min: 0
+  feature_243:
+    dtype: float
+    nullable: false
+    min: 0
+  feature_244:
+    dtype: float
+    nullable: false
+    min: 0
+  feature_245:
+    dtype: float
+    nullable: false
+    min: 0
+  feature_246:
+    dtype: float
+    nullable: false
+    min: 0
+  feature_247:
+    dtype: float
+    nullable: false
+    min: 0
+  feature_248:
+    dtype: float
+    nullable: false
+    min: 0
+  feature_249:
+    dtype: float
+    nullable: false
+    min: 0
+  feature_250:
+    dtype: float
+    nullable: false
+    min: 0
+  feature_251:
+    dtype: float
+    nullable: false
+    min: 0
+  feature_252:
+    dtype: float
+    nullable: false
+    min: 0
+  feature_253:
+    dtype: float
+    nullable: false
+    min: 0
+  feature_254:
+    dtype: float
+    nullable: false
+    min: 0
+  feature_255:
+    dtype: float
+    nullable: false
+    min: 0
+  feature_256:
+    dtype: float
+    nullable: false
+    min: 0
+  feature_257:
+    dtype: float
+    nullable: false
+    min: 0
+  feature_258:
+    dtype: float
+    nullable: false
+    min: 0
+  feature_259:
+    dtype: float
+    nullable: false
+    min: 0
+  feature_260:
+    dtype: float
+    nullable: false
+    min: 0
+  feature_261:
+    dtype: float
+    nullable: false
+    min: 0
+  feature_262:
+    dtype: float
+    nullable: false
+    min: 0
+  feature_263:
+    dtype: float
+    nullable: false
+    min: 0
+  feature_264:
+    dtype: float
+    nullable: false
+    min: 0
+  feature_265:
+    dtype: float
+    nullable: false
+    min: 0
+  feature_266:
+    dtype: float
+    nullable: false
+    min: 0
+  feature_267:
+    dtype: float
+    nullable: false
+    min: 0
+  feature_268:
+    dtype: float
+    nullable: false
+    min: 0
+  feature_269:
+    dtype: float
+    nullable: false
+    min: 0
+  feature_270:
+    dtype: float
+    nullable: false
+    min: 0
+  feature_271:
+    dtype: float
+    nullable: false
+    min: 0
+  feature_272:
+    dtype: float
+    nullable: false
+    min: 0
+  feature_273:
+    dtype: float
+    nullable: false
+    min: 0
+  feature_274:
+    dtype: float
+    nullable: false
+    min: 0
+  feature_275:
+    dtype: float
+    nullable: false
+    min: 0
+  feature_276:
+    dtype: float
+    nullable: false
+    min: 0
+  feature_277:
+    dtype: float
+    nullable: false
+    min: 0
+  feature_278:
+    dtype: float
+    nullable: false
+    min: 0
+  feature_279:
+    dtype: float
+    nullable: false
+    min: 0
+  feature_280:
+    dtype: float
+    nullable: false
+    min: 0
+  feature_281:
+    dtype: float
+    nullable: false
+    min: 0
+  feature_282:
+    dtype: float
+    nullable: false
+    min: 0
+  feature_283:
+    dtype: float
+    nullable: false
+    min: 0
+  feature_284:
+    dtype: float
+    nullable: false
+    min: 0
+  feature_285:
+    dtype: float
+    nullable: false
+    min: 0
+  feature_286:
+    dtype: float
+    nullable: false
+    min: 0
+  feature_287:
+    dtype: float
+    nullable: false
+    min: 0
+  feature_288:
+    dtype: float
+    nullable: false
+    min: 0
+  feature_289:
+    dtype: float
+    nullable: false
+    min: 0
+  feature_290:
+    dtype: float
+    nullable: false
+    min: 0
+  feature_291:
+    dtype: float
+    nullable: false
+    min: 0
+  feature_292:
+    dtype: float
+    nullable: false
+    min: 0
+  feature_293:
+    dtype: float
+    nullable: false
+    min: 0
+  feature_294:
+    dtype: float
+    nullable: false
+    min: 0
+  feature_295:
+    dtype: float
+    nullable: false
+    min: 0
+  feature_296:
+    dtype: float
+    nullable: false
+    min: 0
+  feature_297:
+    dtype: float
+    nullable: false
+    min: 0
+  feature_298:
+    dtype: float
+    nullable: false
+    min: 0
+  feature_299:
+    dtype: float
+    nullable: false
+    min: 0
+  feature_300:
+    dtype: float
+    nullable: false
+    min: 0
+  feature_301:
+    dtype: float
+    nullable: false
+    min: 0
+  feature_302:
+    dtype: float
+    nullable: false
+    min: 0
+  feature_303:
+    dtype: float
+    nullable: false
+    min: 0
+  feature_304:
+    dtype: float
+    nullable: false
+    min: 0
+  feature_305:
+    dtype: float
+    nullable: false
+    min: 0
+  feature_306:
+    dtype: float
+    nullable: false
+    min: 0
+  feature_307:
+    dtype: float
+    nullable: false
+    min: 0
+  feature_308:
+    dtype: float
+    nullable: false
+    min: 0
+  feature_309:
+    dtype: float
+    nullable: false
+    min: 0
+  feature_310:
+    dtype: float
+    nullable: false
+    min: 0
+  feature_311:
+    dtype: float
+    nullable: false
+    min: 0
+  feature_312:
+    dtype: float
+    nullable: false
+    min: 0
+  feature_313:
+    dtype: float
+    nullable: false
+    min: 0
+  feature_314:
+    dtype: float
+    nullable: false
+    min: 0
+  feature_315:
+    dtype: float
+    nullable: false
+    min: 0
+  feature_316:
+    dtype: float
+    nullable: false
+    min: 0
+  feature_317:
+    dtype: float
+    nullable: false
+    min: 0
+  feature_318:
+    dtype: float
+    nullable: false
+    min: 0
+  feature_319:
+    dtype: float
+    nullable: false
+    min: 0
+  feature_320:
+    dtype: float
+    nullable: false
+    min: 0
+  feature_321:
+    dtype: float
+    nullable: false
+    min: 0
+  feature_322:
+    dtype: float
+    nullable: false
+    min: 0
+  feature_323:
+    dtype: float
+    nullable: false
+    min: 0
+  feature_324:
+    dtype: float
+    nullable: false
+    min: 0
+  feature_325:
+    dtype: float
+    nullable: false
+    min: 0
+  feature_326:
+    dtype: float
+    nullable: false
+    min: 0
+  feature_327:
+    dtype: float
+    nullable: false
+    min: 0
+  feature_328:
+    dtype: float
+    nullable: false
+    min: 0
+  feature_329:
+    dtype: float
+    nullable: false
+    min: 0
+  feature_330:
+    dtype: float
+    nullable: false
+    min: 0
+  feature_331:
+    dtype: float
+    nullable: false
+    min: 0
+  feature_332:
+    dtype: float
+    nullable: false
+    min: 0
+  feature_333:
+    dtype: float
+    nullable: false
+    min: 0
+  feature_334:
+    dtype: float
+    nullable: false
+    min: 0
+  feature_335:
+    dtype: float
+    nullable: false
+    min: 0
+  feature_336:
+    dtype: float
+    nullable: false
+    min: 0
+  feature_337:
+    dtype: float
+    nullable: false
+    min: 0
+  feature_338:
+    dtype: float
+    nullable: false
+    min: 0
+  feature_339:
+    dtype: float
+    nullable: false
+    min: 0
+  feature_340:
+    dtype: float
+    nullable: false
+    min: 0
+  feature_341:
+    dtype: float
+    nullable: false
+    min: 0
+  feature_342:
+    dtype: float
+    nullable: false
+    min: 0
+  feature_343:
+    dtype: float
+    nullable: false
+    min: 0
+  feature_344:
+    dtype: float
+    nullable: false
+    min: 0
+  feature_345:
+    dtype: float
+    nullable: false
+    min: 0
+  feature_346:
+    dtype: float
+    nullable: false
+    min: 0
+  feature_347:
+    dtype: float
+    nullable: false
+    min: 0
+  feature_348:
+    dtype: float
+    nullable: false
+    min: 0
+  feature_349:
+    dtype: float
+    nullable: false
+    min: 0
+  feature_350:
+    dtype: float
+    nullable: false
+    min: 0
+  feature_351:
+    dtype: float
+    nullable: false
+    min: 0
+  feature_352:
+    dtype: float
+    nullable: false
+    min: 0
+  feature_353:
+    dtype: float
+    nullable: false
+    min: 0
+  feature_354:
+    dtype: float
+    nullable: false
+    min: 0
+  feature_355:
+    dtype: float
+    nullable: false
+    min: 0
+  feature_356:
+    dtype: float
+    nullable: false
+    min: 0
+  feature_357:
+    dtype: float
+    nullable: false
+    min: 0
+  feature_358:
+    dtype: float
+    nullable: false
+    min: 0
+  feature_359:
+    dtype: float
+    nullable: false
+    min: 0
+  feature_360:
+    dtype: float
+    nullable: false
+    min: 0
+  feature_361:
+    dtype: float
+    nullable: false
+    min: 0
+  feature_362:
+    dtype: float
+    nullable: false
+    min: 0
+  feature_363:
+    dtype: float
+    nullable: false
+    min: 0
+  feature_364:
+    dtype: float
+    nullable: false
+    min: 0
+  feature_365:
+    dtype: float
+    nullable: false
+    min: 0
+  feature_366:
+    dtype: float
+    nullable: false
+    min: 0
+  feature_367:
+    dtype: float
+    nullable: false
+    min: 0
+  feature_368:
+    dtype: float
+    nullable: false
+    min: 0
+  feature_369:
+    dtype: float
+    nullable: false
+    min: 0
+  feature_370:
+    dtype: float
+    nullable: false
+    min: 0
+  feature_371:
+    dtype: float
+    nullable: false
+    min: 0
+  feature_372:
+    dtype: float
+    nullable: false
+    min: 0
+  feature_373:
+    dtype: float
+    nullable: false
+    min: 0
+  feature_374:
+    dtype: float
+    nullable: false
+    min: 0
+  feature_375:
+    dtype: float
+    nullable: false
+    min: 0
+  feature_376:
+    dtype: float
+    nullable: false
+    min: 0
+  feature_377:
+    dtype: float
+    nullable: false
+    min: 0
+  feature_378:
+    dtype: float
+    nullable: false
+    min: 0
+  feature_379:
+    dtype: float
+    nullable: false
+    min: 0
+  feature_380:
+    dtype: float
+    nullable: false
+    min: 0
+  feature_381:
+    dtype: float
+    nullable: false
+    min: 0
+  feature_382:
+    dtype: float
+    nullable: false
+    min: 0
+  feature_383:
+    dtype: float
+    nullable: false
+    min: 0
+  feature_384:
+    dtype: float
+    nullable: false
+    min: 0
+  feature_385:
+    dtype: float
+    nullable: false
+    min: 0
+  feature_386:
+    dtype: float
+    nullable: false
+    min: 0
+  feature_387:
+    dtype: float
+    nullable: false
+    min: 0
+  feature_388:
+    dtype: float
+    nullable: false
+    min: 0
+  feature_389:
+    dtype: float
+    nullable: false
+    min: 0
+  feature_390:
+    dtype: float
+    nullable: false
+    min: 0
+  feature_391:
+    dtype: float
+    nullable: false
+    min: 0
+  feature_392:
+    dtype: float
+    nullable: false
+    min: 0
+  feature_393:
+    dtype: float
+    nullable: false
+    min: 0
+  feature_394:
+    dtype: float
+    nullable: false
+    min: 0
+  feature_395:
+    dtype: float
+    nullable: false
+    min: 0
+  feature_396:
+    dtype: float
+    nullable: false
+    min: 0
+  feature_397:
+    dtype: float
+    nullable: false
+    min: 0
+  feature_398:
+    dtype: float
+    nullable: false
+    min: 0
+  feature_399:
+    dtype: float
+    nullable: false
+    min: 0
+  feature_400:
+    dtype: float
+    nullable: false
+    min: 0
+  feature_401:
+    dtype: float
+    nullable: false
+    min: 0
+  feature_402:
+    dtype: float
+    nullable: false
+    min: 0
+  feature_403:
+    dtype: float
+    nullable: false
+    min: 0
+  feature_404:
+    dtype: float
+    nullable: false
+    min: 0
+  feature_405:
+    dtype: float
+    nullable: false
+    min: 0
+  feature_406:
+    dtype: float
+    nullable: false
+    min: 0
+  feature_407:
+    dtype: float
+    nullable: false
+    min: 0
+  feature_408:
+    dtype: float
+    nullable: false
+    min: 0
+  feature_409:
+    dtype: float
+    nullable: false
+    min: 0
+  feature_410:
+    dtype: float
+    nullable: false
+    min: 0
+  feature_411:
+    dtype: float
+    nullable: false
+    min: 0
+  feature_412:
+    dtype: float
+    nullable: false
+    min: 0
+  feature_413:
+    dtype: float
+    nullable: false
+    min: 0
+  feature_414:
+    dtype: float
+    nullable: false
+    min: 0
+  feature_415:
+    dtype: float
+    nullable: false
+    min: 0
+  feature_416:
+    dtype: float
+    nullable: false
+    min: 0
+  feature_417:
+    dtype: float
+    nullable: false
+    min: 0
+  feature_418:
+    dtype: float
+    nullable: false
+    min: 0
+  feature_419:
+    dtype: float
+    nullable: false
+    min: 0
+  feature_420:
+    dtype: float
+    nullable: false
+    min: 0
+  feature_421:
+    dtype: float
+    nullable: false
+    min: 0
+  feature_422:
+    dtype: float
+    nullable: false
+    min: 0
+  feature_423:
+    dtype: float
+    nullable: false
+    min: 0
+  feature_424:
+    dtype: float
+    nullable: false
+    min: 0
+  feature_425:
+    dtype: float
+    nullable: false
+    min: 0
+  feature_426:
+    dtype: float
+    nullable: false
+    min: 0
+  feature_427:
+    dtype: float
+    nullable: false
+    min: 0
+  feature_428:
+    dtype: float
+    nullable: false
+    min: 0
+  feature_429:
+    dtype: float
+    nullable: false
+    min: 0
+  feature_430:
+    dtype: float
+    nullable: false
+    min: 0
+  feature_431:
+    dtype: float
+    nullable: false
+    min: 0
+  feature_432:
+    dtype: float
+    nullable: false
+    min: 0
+  feature_433:
+    dtype: float
+    nullable: false
+    min: 0
+  feature_434:
+    dtype: float
+    nullable: false
+    min: 0
+  feature_435:
+    dtype: float
+    nullable: false
+    min: 0
+  feature_436:
+    dtype: float
+    nullable: false
+    min: 0
+  feature_437:
+    dtype: float
+    nullable: false
+    min: 0
+  feature_438:
+    dtype: float
+    nullable: false
+    min: 0
+  feature_439:
+    dtype: float
+    nullable: false
+    min: 0
+  feature_440:
+    dtype: float
+    nullable: false
+    min: 0
+  feature_441:
+    dtype: float
+    nullable: false
+    min: 0
+  feature_442:
+    dtype: float
+    nullable: false
+    min: 0
+  feature_443:
+    dtype: float
+    nullable: false
+    min: 0
+  feature_444:
+    dtype: float
+    nullable: false
+    min: 0
+  feature_445:
+    dtype: float
+    nullable: false
+    min: 0
+  feature_446:
+    dtype: float
+    nullable: false
+    min: 0
+  feature_447:
+    dtype: float
+    nullable: false
+    min: 0
+  feature_448:
+    dtype: float
+    nullable: false
+    min: 0
+  feature_449:
+    dtype: float
+    nullable: false
+    min: 0
+  feature_450:
+    dtype: float
+    nullable: false
+    min: 0
+  feature_451:
+    dtype: float
+    nullable: false
+    min: 0
+  feature_452:
+    dtype: float
+    nullable: false
+    min: 0
+  feature_453:
+    dtype: float
+    nullable: false
+    min: 0
+  feature_454:
+    dtype: float
+    nullable: false
+    min: 0
+  feature_455:
+    dtype: float
+    nullable: false
+    min: 0
+  feature_456:
+    dtype: float
+    nullable: false
+    min: 0
+  feature_457:
+    dtype: float
+    nullable: false
+    min: 0
+  feature_458:
+    dtype: float
+    nullable: false
+    min: 0
+  feature_459:
+    dtype: float
+    nullable: false
+    min: 0
+  feature_460:
+    dtype: float
+    nullable: false
+    min: 0
+  feature_461:
+    dtype: float
+    nullable: false
+    min: 0
+  feature_462:
+    dtype: float
+    nullable: false
+    min: 0
+  feature_463:
+    dtype: float
+    nullable: false
+    min: 0
+  feature_464:
+    dtype: float
+    nullable: false
+    min: 0
+  feature_465:
+    dtype: float
+    nullable: false
+    min: 0
+  feature_466:
+    dtype: float
+    nullable: false
+    min: 0
+  feature_467:
+    dtype: float
+    nullable: false
+    min: 0
+  feature_468:
+    dtype: float
+    nullable: false
+    min: 0
+  feature_469:
+    dtype: float
+    nullable: false
+    min: 0
+  feature_470:
+    dtype: float
+    nullable: false
+    min: 0
+  feature_471:
+    dtype: float
+    nullable: false
+    min: 0
+  feature_472:
+    dtype: float
+    nullable: false
+    min: 0
+  feature_473:
+    dtype: float
+    nullable: false
+    min: 0
+  feature_474:
+    dtype: float
+    nullable: false
+    min: 0
+  feature_475:
+    dtype: float
+    nullable: false
+    min: 0
+  feature_476:
+    dtype: float
+    nullable: false
+    min: 0
+  feature_477:
+    dtype: float
+    nullable: false
+    min: 0
+  feature_478:
+    dtype: float
+    nullable: false
+    min: 0
+  feature_479:
+    dtype: float
+    nullable: false
+    min: 0
+  feature_480:
+    dtype: float
+    nullable: false
+    min: 0
+  feature_481:
+    dtype: float
+    nullable: false
+    min: 0
+  feature_482:
+    dtype: float
+    nullable: false
+    min: 0
+  feature_483:
+    dtype: float
+    nullable: false
+    min: 0
+  feature_484:
+    dtype: float
+    nullable: false
+    min: 0
+  feature_485:
+    dtype: float
+    nullable: false
+    min: 0
+  feature_486:
+    dtype: float
+    nullable: false
+    min: 0
+  feature_487:
+    dtype: float
+    nullable: false
+    min: 0
+  feature_488:
+    dtype: float
+    nullable: false
+    min: 0
+  feature_489:
+    dtype: float
+    nullable: false
+    min: 0
+  feature_490:
+    dtype: float
+    nullable: false
+    min: 0
+  feature_491:
+    dtype: float
+    nullable: false
+    min: 0
+  feature_492:
+    dtype: float
+    nullable: false
+    min: 0
+  feature_493:
+    dtype: float
+    nullable: false
+    min: 0
+  feature_494:
+    dtype: float
+    nullable: false
+    min: 0
+  feature_495:
+    dtype: float
+    nullable: false
+    min: 0
+  feature_496:
+    dtype: float
+    nullable: false
+    min: 0
+  feature_497:
+    dtype: float
+    nullable: false
+    min: 0
+  feature_498:
+    dtype: float
+    nullable: false
+    min: 0
+  feature_499:
+    dtype: float
+    nullable: false
+    min: 0
+  feature_500:
+    dtype: float
+    nullable: false
+    min: 0
+  feature_501:
+    dtype: float
+    nullable: false
+    min: 0
+  feature_502:
+    dtype: float
+    nullable: false
+    min: 0
+  feature_503:
+    dtype: float
+    nullable: false
+    min: 0
+  feature_504:
+    dtype: float
+    nullable: false
+    min: 0
+  feature_505:
+    dtype: float
+    nullable: false
+    min: 0
+  feature_506:
+    dtype: float
+    nullable: false
+    min: 0
+  feature_507:
+    dtype: float
+    nullable: false
+    min: 0
+  feature_508:
+    dtype: float
+    nullable: false
+    min: 0
+  feature_509:
+    dtype: float
+    nullable: false
+    min: 0
+  feature_510:
+    dtype: float
+    nullable: false
+    min: 0
+  feature_511:
+    dtype: float
+    nullable: false
+    min: 0
 table:
   min_rows: 200
-  # доля положительного класса: если вышла за пределы — данные, скорее всего, сломались
-  target_share: {min: 0.05, max: 0.60}

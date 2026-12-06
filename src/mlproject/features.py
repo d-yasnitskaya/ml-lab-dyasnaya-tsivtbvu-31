@@ -14,6 +14,46 @@ from sklearn.pipeline import Pipeline
 from sklearn.preprocessing import FunctionTransformer, OneHotEncoder, StandardScaler
 
 
+def load_image_model():
+    import torch.nn as nn
+    from torchvision.models import ResNet18_Weights, resnet18
+
+    weights = ResNet18_Weights.DEFAULT
+    model = resnet18(weights=weights)
+    model.fc = nn.Identity()
+    model.eval()
+
+    return model, weights.transforms()
+
+
+def extract_image_features(image, model, transform):
+    import torch
+
+    image = image.convert("RGB")
+    tensor = transform(image).unsqueeze(0)
+
+    with torch.no_grad():
+        features = model(tensor)
+
+    return features.squeeze(0).numpy()
+
+
+def extract_batch_features(images, model, transform):
+    import torch
+
+    tensors = [
+        transform(image.convert("RGB"))
+        for image in images
+    ]
+
+    batch = torch.stack(tensors)
+
+    with torch.no_grad():
+        features = model(batch)
+
+    return features.numpy()
+
+
 def add_features(df: pd.DataFrame) -> pd.DataFrame:
     """Доменные признаки. Добавляйте свои сюда и перечисляйте их в config.yaml → features."""
     out = df.copy()

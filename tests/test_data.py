@@ -36,3 +36,15 @@ def test_values_in_allowed_ranges(sample_df, schema):
 def test_splits_do_not_leak(splits, cfg):
     report = leakage_report(splits, cfg)
     assert report["ok"], report
+
+
+def test_pet_labels(sample_df):
+    assert set(sample_df["label"]) == set(range(37))
+
+
+def test_pet_features(sample_df):
+    columns = [f"feature_{i}" for i in range(512)]
+
+    assert len(sample_df[columns].columns) == 512
+    assert sample_df[columns].notna().all().all()
+    assert (sample_df[columns] >= 0).all().all()
