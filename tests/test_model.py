@@ -1,9 +1,8 @@
 """Тесты модели (этапы 3–4). Запуск: uv run pytest -m model
 
-Шаблонные проверки — минимальные. Добавьте минимум две свои, например:
-  * направленный тест: рост support_calls не уменьшает вероятность оттока;
-  * качество обученной модели из models/ на sample не ниже порога из этапа 1;
-  * качество на важном срезе (например, contract=two-year) не хуже заданного.
+Шаблонные проверки — минимальные. Добавлены проверки для Oxford-IIIT Pet:
+  * предсказание не зависит от исходной выборки;
+  * предсказанные классы соответствуют номерам пород.
 """
 
 import numpy as np
@@ -19,7 +18,7 @@ pytestmark = pytest.mark.model
 def test_probabilities_are_valid(smoke_model, splits, cfg):
     X, _ = data_mod.xy(splits["test"], cfg)
     proba = smoke_model.predict_proba(X)
-    assert proba.shape == (len(X), 2)
+    assert proba.shape == (len(X), 37)
     assert np.all((proba >= 0) & (proba <= 1))
     assert np.allclose(proba.sum(axis=1), 1)
 
@@ -37,3 +36,16 @@ def test_prediction_ignores_id(smoke_model, splits, cfg):
     id_col = cfg["data"]["id_column"]
     shuffled[id_col] = shuffled[id_col].sample(frac=1, random_state=0).to_numpy()
     np.testing.assert_allclose(smoke_model.predict_proba(X), smoke_model.predict_proba(shuffled))
+
+
+def test_prediction_ignores_source_split(smoke_model, splits, cfg):
+    X, _ = data_mod.xy(splits["test"].head(50), cfg)
+    changed = X.copy()
+    changed["source_split"] = "train"
+    np.testing.assert_allclose(smoke_model.predict_proba(X), smoke_model.predict_proba(changed))
+
+
+def test_predicted_breeds(smoke_model, splits, cfg):
+    X, _ = data_mod.xy(splits["test"], cfg)
+    pred = smoke_model.predict(X)
+    assert set(pred).issubset(set(range(37)))

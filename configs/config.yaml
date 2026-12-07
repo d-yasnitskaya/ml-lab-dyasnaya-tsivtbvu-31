@@ -604,7 +604,7 @@ evaluation:
   ci_level: 0.95
   n_errors: 50
   # категориальная колонка для анализа по срезам (slices)
-  slice_column: null
+  slice_column: species
 
 monitoring:
   # с чем сравниваем: train | val

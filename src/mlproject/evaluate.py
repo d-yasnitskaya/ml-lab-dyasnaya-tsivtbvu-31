@@ -47,6 +47,7 @@ from mlproject.metrics import (  # noqa: E402
     paired_delta_ci,
 )
 
+
 log = logging.getLogger("mlproject.evaluate")
 
 SCORING = {
@@ -56,6 +57,7 @@ SCORING = {
     "mae": "neg_mean_absolute_error", "rmse": "neg_root_mean_squared_error", "r2": "r2",
     "mape": "neg_mean_absolute_percentage_error",
 }
+
 CARD_START, CARD_END = "<!-- auto:metrics:start -->", "<!-- auto:metrics:end -->"
 
 
@@ -107,12 +109,16 @@ def calibration(task: str, y: np.ndarray, proba: np.ndarray | None, pred: np.nda
     else:  # мультикласс: калибровка уверенности в предсказанном классе (top-label)
         conf = proba.max(axis=1)
         hit = (np.asarray(classes)[proba.argmax(axis=1)] == y).astype(int)
-        brier = None
+
+        y_one_hot = (y[:, None] == np.asarray(classes)).astype(int)
+        brier = float(np.mean(np.sum((proba - y_one_hot) ** 2, axis=1)))
+
     frac, mean_pred = calibration_curve(hit, conf, n_bins=10, strategy="quantile")
     fig, ax = plt.subplots(figsize=(5, 5))
     ax.plot([0, 1], [0, 1], "--", color="gray", label="идеальная калибровка")
     ax.plot(mean_pred, frac, "o-", label="модель")
-    ax.set(xlabel="предсказанная вероятность", ylabel="доля положительных",
+    ax.set(xlabel="предсказанная вероятность",
+           ylabel="доля правильных ответов" if task == "multiclass" else "доля положительных",
            title="Калибровка (reliability diagram)")
     ax.legend()
     fig.tight_layout()
@@ -125,8 +131,10 @@ def calibration(task: str, y: np.ndarray, proba: np.ndarray | None, pred: np.nda
 def diagnostic_plots(task, y, pred, proba, classes, fig_dir: Path) -> None:
     if task == "regression":
         return
-    fig, ax = plt.subplots(figsize=(5, 5))
-    ConfusionMatrixDisplay.from_predictions(y, pred, ax=ax, colorbar=False)
+    fig, ax = plt.subplots(figsize=(14, 14) if task == "multiclass" else (5, 5))
+    ConfusionMatrixDisplay.from_predictions(
+        y, pred, ax=ax, colorbar=False, xticks_rotation=90
+    )
     ax.set_title("Матрица ошибок (test)")
     fig.tight_layout()
     fig.savefig(fig_dir / "confusion_matrix.png", dpi=120)
@@ -153,33 +161,44 @@ def importance(cfg, pipe, X: pd.DataFrame, y: pd.Series, metric: str, task: str,
         contrib = contrib.toarray() if hasattr(contrib, "toarray") else np.asarray(contrib)
         names = feature_names(pipe)
         k = len(names) + 1
+
         if contrib.shape[1] != k:  # мультикласс: блоки по классам
-            contrib = contrib.reshape(len(Xt), -1, k).mean(axis=1)
-        values = np.abs(contrib[:, :-1]).mean(axis=0)
+            contrib = contrib.reshape(len(Xt), -1, k)
+            values = np.abs(contrib[:, :, :-1]).mean(axis=(0, 1))
+        else:
+            values = np.abs(contrib[:, :-1]).mean(axis=0)
+
         rows += [{"feature": n, "method": "shap_mean_abs", "importance": float(v), "std": None}
                  for n, v in zip(names, values, strict=True)]
+
         try:  # beeswarm, если установлен shap (uv sync --group explain)
             import shap
 
-            shap.summary_plot(contrib[:, :-1], Xt, feature_names=names, show=False,
+            # Для мультикласса используем SHAP-значения первого класса.
+            plot_contrib = contrib[:, 0, :] if contrib.ndim == 3 else contrib
+            shap.summary_plot(plot_contrib[:, :-1], Xt, feature_names=names, show=False,
                               max_display=15)
+            if task == "multiclass":
+                plt.title(f"SHAP: класс {model.classes_[0]}")
             plt.tight_layout()
             plt.savefig(fig_dir / "shap_beeswarm.png", dpi=120)
             plt.close("all")
         except Exception:  # shap не установлен или не справился — это необязательный график
             plt.close("all")
+
     # 2) permutation importance по исходным колонкам — работает для любой модели
-    n = min(len(X), 2000)
-    Xs, ys = X.iloc[:n], y.iloc[:n]
+    n = min(len(X), 500)
+    Xs = X.sample(n=n, random_state=cfg["project"]["seed"])
+    ys = y.loc[Xs.index]
     scoring = SCORING.get(metric, None)
     if task == "multiclass" and metric == "roc_auc":
         scoring = "roc_auc_ovr"
     perm = permutation_importance(pipe, Xs, ys, scoring=scoring, n_repeats=5,
                                   random_state=cfg["project"]["seed"], n_jobs=1)
-    skip = {cfg["data"].get("id_column"), cfg["data"].get("time_column")}
+    skip = {cfg["data"].get("id_column"), cfg["data"].get("time_column"), "source_split"}
     rows += [{"feature": c, "method": "permutation", "importance": float(m), "std": float(s)}
              for c, m, s in zip(X.columns, perm.importances_mean, perm.importances_std,
-                                strict=True) if c not in skip]
+                                 strict=True) if c not in skip]
     imp = pd.DataFrame(rows).sort_values(["method", "importance"], ascending=[True, False])
 
     method = "shap_mean_abs" if (imp["method"] == "shap_mean_abs").any() else "permutation"
@@ -210,6 +229,13 @@ def errors_table(cfg, X: pd.DataFrame, y: pd.Series, pred, proba, classes, task)
 
 def slices(cfg, X, y, pred, proba, task, metric) -> pd.DataFrame:
     col = cfg["evaluation"].get("slice_column")
+    if col == "species":
+        X = X.copy()
+        X["species"] = np.where(
+            y.isin([0, 5, 6, 7, 9, 11, 20, 23, 26, 27, 32, 33]),
+            "cat",
+            "dog"
+        )
     if not col or col not in X:
         return pd.DataFrame()
     fn = metric_fn(metric, task)
@@ -221,7 +247,13 @@ def slices(cfg, X, y, pred, proba, task, metric) -> pd.DataFrame:
             score = float(fn(yi, pi, pri))
         except ValueError:
             score = float("nan")
-        rows.append({"slice_column": col, "value": value, "n": len(idx), metric: round(score, 4)})
+        rows.append({
+            "slice_column": col,
+            "value": value,
+            "n": len(idx),
+            metric: round(score, 4),
+            "accuracy": round(float(np.mean(yi == pi)), 4),
+        })
     return pd.DataFrame(rows).sort_values("n", ascending=False)
 
 
