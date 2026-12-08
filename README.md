@@ -95,10 +95,39 @@ Brier — 0.1602, ECE — 0.0436.
 Подробные результаты: [model_card.md](docs/model_card.md).
 
 ## Этап 5. Деплой
+## Этап 5. Деплой
 
-<!-- Как собрать и запустить контейнер (docker build / docker run), пример запроса curl и
-ответа, замер задержки (p50/p95 в мс) — как и на чём меряли. -->
-TODO
+Модель LightGBM развёрнута с помощью FastAPI. Сервис принимает 512 числовых признаков изображения и возвращает номер породы, вероятность и версию модели.
+
+Сборка и запуск:
+
+```bash
+docker build -t mlproject:latest .
+docker run --rm -p 8000:8000 mlproject:latest
+```
+
+Проверка сервиса:
+
+```bash
+curl http://127.0.0.1:8000/health
+```
+
+Пример запроса:
+
+```bash
+uv run python -c "import pandas as pd; print(pd.read_csv('data/sample.csv')[[f'feature_{i}' for i in range(512)]].iloc[0].to_json())" > /tmp/pet-request.json
+
+curl -X POST http://127.0.0.1:8000/predict \
+     -H "Content-Type: application/json" \
+     -d @/tmp/pet-request.json
+```
+
+Задержка измерена локально на CPU в Docker: 100 последовательных запросов после 5 запросов прогрева.
+
+- p50 — 37.87 мс.
+- p95 — 42.54 мс.
+
+Контейнер запускается от пользователя app. Добавлен HEALTHCHECK. Некорректные запросы возвращают 422.
 
 ## Этап 6. Мониторинг и CI
 

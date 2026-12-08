@@ -8,7 +8,7 @@
     POST /predict → 200 {"prediction": ..., "probability": ..., "model_version": "..."}
                     422 на неверный вход (это делает Pydantic)
 
-Поля запроса описаны в классе Features — перепишите его под свой датасет.
+Поля запроса описаны в Features и соответствуют признакам Oxford-IIIT Pet.
 """
 
 from __future__ import annotations
@@ -20,43 +20,29 @@ import time
 from contextlib import asynccontextmanager
 from datetime import UTC, datetime
 from pathlib import Path
-from typing import Literal
 
 import joblib
 import pandas as pd
 from fastapi import FastAPI, HTTPException, Request
-from pydantic import BaseModel, ConfigDict, Field
+from pydantic import BaseModel, ConfigDict, Field, create_model
 
 log = logging.getLogger("mlproject.api")
 
 
-class Features(BaseModel):
-    """Один клиент. Ограничения полей = контракт данных из configs/schema.yaml."""
-
-    model_config = ConfigDict(
-        extra="forbid",
-        json_schema_extra={"examples": [{
-            "tenure_months": 5, "monthly_charges": 89.9, "total_charges": 450.0,
-            "contract": "month-to-month", "payment_method": "e_wallet",
-            "internet_service": "fiber", "region": "south", "support_calls": 3,
-            "num_services": 2,
-        }]},
-    )
-
-    tenure_months: int = Field(ge=0, le=240, description="Сколько месяцев клиент с нами")
-    monthly_charges: float = Field(ge=0, le=1000, description="Платёж в месяц")
-    total_charges: float | None = Field(default=None, ge=0, description="Сумма всех платежей")
-    contract: Literal["month-to-month", "one-year", "two-year"]
-    payment_method: Literal["card", "bank_transfer", "e_wallet", "cash"]
-    internet_service: Literal["dsl", "fiber", "none"]
-    region: Literal["center", "north", "south", "east", "west"]
-    support_calls: int = Field(ge=0, le=100)
-    num_services: int = Field(ge=0, le=20)
+# Признаки изображения. Ограничения полей = контракт данных из configs/schema.yaml.
+Features = create_model(
+    "Features",
+    __config__=ConfigDict(extra="forbid"),
+    **{
+        f"feature_{i}": (float, Field(ge=0, allow_inf_nan=False))
+        for i in range(512)
+    },
+)
 
 
 class Prediction(BaseModel):
     prediction: int | float | str
-    probability: float | None = Field(default=None, description="Вероятность положительного класса")
+    probability: float | None = Field(default=None, description="Вероятность предсказанного класса")
     model_version: str
 
 
@@ -115,6 +101,11 @@ def predict(item: Features) -> Prediction:
         probability = float(proba[1])
         threshold = meta.get("decision_threshold") or 0.5
         label = model.classes_[1] if probability >= threshold else model.classes_[0]
+    elif hasattr(model, "predict_proba") and meta.get("task") == "multiclass":
+        proba = model.predict_proba(row)[0]
+        index = proba.argmax()
+        probability = float(proba[index])
+        label = model.classes_[index]
     else:
         label = model.predict(row)[0]
     label = label.item() if hasattr(label, "item") else label

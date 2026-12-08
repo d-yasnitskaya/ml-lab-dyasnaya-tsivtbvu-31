@@ -5,16 +5,15 @@
 одинаковый ответ на одинаковый запрос.
 """
 
+import pandas as pd
 import pytest
 from fastapi.testclient import TestClient
 
 pytestmark = pytest.mark.api
 
-EXAMPLE = {
-    "tenure_months": 5, "monthly_charges": 89.9, "total_charges": 450.0,
-    "contract": "month-to-month", "payment_method": "e_wallet", "internet_service": "fiber",
-    "region": "south", "support_calls": 3, "num_services": 2,
-}
+EXAMPLE = pd.read_csv("data/sample.csv")[
+    [f"feature_{i}" for i in range(512)]
+].iloc[0].to_dict()
 
 
 @pytest.fixture
@@ -36,6 +35,22 @@ def test_predict_returns_probability(client):
     r = client.post("/predict", json=EXAMPLE)
     assert r.status_code == 200
     body = r.json()
-    assert body["prediction"] in (0, 1)
+    assert body["prediction"] in range(37)
     assert 0.0 <= body["probability"] <= 1.0
     assert body["model_version"]
+
+
+def test_predict_negative_feature(client):
+    data = EXAMPLE.copy()
+    data["feature_0"] = -1
+
+    r = client.post("/predict", json=data)
+    assert r.status_code == 422
+
+
+def test_predict_extra_field(client):
+    data = EXAMPLE.copy()
+    data["unknown_feature"] = 1
+
+    r = client.post("/predict", json=data)
+    assert r.status_code == 422
