@@ -47,7 +47,6 @@ from mlproject.metrics import (  # noqa: E402
     paired_delta_ci,
 )
 
-
 log = logging.getLogger("mlproject.evaluate")
 
 SCORING = {

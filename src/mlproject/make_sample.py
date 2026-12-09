@@ -134,7 +134,7 @@ def main(argv: list[str] | None = None) -> None:
 
 
 def check_image_features():
-    from mlproject.features import load_image_model, extract_image_features
+    from mlproject.features import extract_image_features, load_image_model
 
     dataset = load_dataset("timm/oxford-iiit-pet")
     model, transform = load_image_model()
@@ -147,7 +147,7 @@ def check_image_features():
 
 
 def prepare_pet_dataset():
-    from mlproject.features import load_image_model, extract_batch_features
+    from mlproject.features import extract_batch_features, load_image_model
 
     dataset = load_dataset("timm/oxford-iiit-pet")
     model, transform = load_image_model()

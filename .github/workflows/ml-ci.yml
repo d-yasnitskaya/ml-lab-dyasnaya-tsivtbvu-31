@@ -1,0 +1,44 @@
+name: ml-ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@v10.3.3
+        with:
+          enable-cache: true
+      - run: uv sync --locked --group torch
+      - run: uv run ruff check src tests
+      - name: Тесты данных и модели
+        run: uv run pytest -m "data or model" -q
+      - name: Smoke-обучение
+        run: uv run python -m mlproject.train --smoke --output-dir .cache/smoke
+      - name: Тесты сервиса
+        run: uv run pytest -m api -q
+
+  docker:
+    needs: test
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - run: docker build -t mlproject:ci .
+      - name: Сервис отвечает на /health
+        run: |
+          docker run -d --name svc -p 8000:8000 mlproject:ci
+          for i in $(seq 1 30); do
+            curl -fsS http://127.0.0.1:8000/health && exit 0
+            sleep 1
+          done
+          docker logs svc
+          exit 1

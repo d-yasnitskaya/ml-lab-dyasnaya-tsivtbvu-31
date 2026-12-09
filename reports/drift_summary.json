@@ -1,0 +1,3665 @@
+{
+  "evidently_version": "0.7.23",
+  "reference": "train",
+  "reference_rows": 2944,
+  "current_rows": 3669,
+  "shift": {
+    "source": "simulated",
+    "rules": [
+      {
+        "column": "feature_265",
+        "kind": "scale",
+        "factor": 2.0
+      },
+      {
+        "column": "feature_111",
+        "kind": "scale",
+        "factor": 2.0
+      },
+      {
+        "column": "feature_494",
+        "kind": "scale",
+        "factor": 2.0
+      },
+      {
+        "column": "feature_457",
+        "kind": "scale",
+        "factor": 2.0
+      },
+      {
+        "column": "feature_407",
+        "kind": "scale",
+        "factor": 2.0
+      }
+    ]
+  },
+  "columns_checked": 512,
+  "drifted_columns": [
+    "feature_111",
+    "feature_161",
+    "feature_163",
+    "feature_184",
+    "feature_202",
+    "feature_228",
+    "feature_265",
+    "feature_297",
+    "feature_300",
+    "feature_404",
+    "feature_407",
+    "feature_457",
+    "feature_491",
+    "feature_494",
+    "feature_501",
+    "feature_506"
+  ],
+  "share_drifted": 0.0312,
+  "dataset_drift": false,
+  "prediction_drift": false,
+  "evidently_overall": {
+    "count": 16.0,
+    "share": 0.031189083820662766,
+    "drift_share_threshold": 0.5
+  },
+  "columns": [
+    {
+      "column": "feature_0",
+      "method": "Wasserstein distance (normed)",
+      "threshold": 0.1,
+      "value": 0.019611750973131094,
+      "drifted": false
+    },
+    {
+      "column": "feature_1",
+      "method": "Wasserstein distance (normed)",
+      "threshold": 0.1,
+      "value": 0.0220954916491703,
+      "drifted": false
+    },
+    {
+      "column": "feature_2",
+      "method": "Wasserstein distance (normed)",
+      "threshold": 0.1,
+      "value": 0.04918889081508995,
+      "drifted": false
+    },
+    {
+      "column": "feature_3",
+      "method": "Wasserstein distance (normed)",
+      "threshold": 0.1,
+      "value": 0.02186612352032978,
+      "drifted": false
+    },
+    {
+      "column": "feature_4",
+      "method": "Wasserstein distance (normed)",
+      "threshold": 0.1,
+      "value": 0.03301200006893048,
+      "drifted": false
+    },
+    {
+      "column": "feature_5",
+      "method": "Wasserstein distance (normed)",
+      "threshold": 0.1,
+      "value": 0.029838652383569492,
+      "drifted": false
+    },
+    {
+      "column": "feature_6",
+      "method": "Wasserstein distance (normed)",
+      "threshold": 0.1,
+      "value": 0.03159462219116423,
+      "drifted": false
+    },
+    {
+      "column": "feature_7",
+      "method": "Wasserstein distance (normed)",
+      "threshold": 0.1,
+      "value": 0.07132627947002011,
+      "drifted": false
+    },
+    {
+      "column": "feature_8",
+      "method": "Wasserstein distance (normed)",
+      "threshold": 0.1,
+      "value": 0.023353120737890455,
+      "drifted": false
+    },
+    {
+      "column": "feature_9",
+      "method": "Wasserstein distance (normed)",
+      "threshold": 0.1,
+      "value": 0.021097203727693102,
+      "drifted": false
+    },
+    {
+      "column": "feature_10",
+      "method": "Wasserstein distance (normed)",
+      "threshold": 0.1,
+      "value": 0.02446814257242857,
+      "drifted": false
+    },
+    {
+      "column": "feature_11",
+      "method": "Wasserstein distance (normed)",
+      "threshold": 0.1,
+      "value": 0.01781797998511784,
+      "drifted": false
+    },
+    {
+      "column": "feature_12",
+      "method": "Wasserstein distance (normed)",
+      "threshold": 0.1,
+      "value": 0.04537471868935865,
+      "drifted": false
+    },
+    {
+      "column": "feature_13",
+      "method": "Wasserstein distance (normed)",
+      "threshold": 0.1,
+      "value": 0.04037059911520115,
+      "drifted": false
+    },
+    {
+      "column": "feature_14",
+      "method": "Wasserstein distance (normed)",
+      "threshold": 0.1,
+      "value": 0.04559380191133263,
+      "drifted": false
+    },
+    {
+      "column": "feature_15",
+      "method": "Wasserstein distance (normed)",
+      "threshold": 0.1,
+      "value": 0.03827668499292743,
+      "drifted": false
+    },
+    {
+      "column": "feature_16",
+      "method": "Wasserstein distance (normed)",
+      "threshold": 0.1,
+      "value": 0.013142248960630421,
+      "drifted": false
+    },
+    {
+      "column": "feature_17",
+      "method": "Wasserstein distance (normed)",
+      "threshold": 0.1,
+      "value": 0.074461037151634,
+      "drifted": false
+    },
+    {
+      "column": "feature_18",
+      "method": "Wasserstein distance (normed)",
+      "threshold": 0.1,
+      "value": 0.04297700565101869,
+      "drifted": false
+    },
+    {
+      "column": "feature_19",
+      "method": "Wasserstein distance (normed)",
+      "threshold": 0.1,
+      "value": 0.02309421783888491,
+      "drifted": false
+    },
+    {
+      "column": "feature_20",
+      "method": "Wasserstein distance (normed)",
+      "threshold": 0.1,
+      "value": 0.055662284925317364,
+      "drifted": false
+    },
+    {
+      "column": "feature_21",
+      "method": "Wasserstein distance (normed)",
+      "threshold": 0.1,
+      "value": 0.02211256101138285,
+      "drifted": false
+    },
+    {
+      "column": "feature_22",
+      "method": "Wasserstein distance (normed)",
+      "threshold": 0.1,
+      "value": 0.03414902944213625,
+      "drifted": false
+    },
+    {
+      "column": "feature_23",
+      "method": "Wasserstein distance (normed)",
+      "threshold": 0.1,
+      "value": 0.043284254132743366,
+      "drifted": false
+    },
+    {
+      "column": "feature_24",
+      "method": "Wasserstein distance (normed)",
+      "threshold": 0.1,
+      "value": 0.024327718131545013,
+      "drifted": false
+    },
+    {
+      "column": "feature_25",
+      "method": "Wasserstein distance (normed)",
+      "threshold": 0.1,
+      "value": 0.03629782688892784,
+      "drifted": false
+    },
+    {
+      "column": "feature_26",
+      "method": "Wasserstein distance (normed)",
+      "threshold": 0.1,
+      "value": 0.04746720924724725,
+      "drifted": false
+    },
+    {
+      "column": "feature_27",
+      "method": "Wasserstein distance (normed)",
+      "threshold": 0.1,
+      "value": 0.04933245564209181,
+      "drifted": false
+    },
+    {
+      "column": "feature_28",
+      "method": "Wasserstein distance (normed)",
+      "threshold": 0.1,
+      "value": 0.02999793111846519,
+      "drifted": false
+    },
+    {
+      "column": "feature_29",
+      "method": "Wasserstein distance (normed)",
+      "threshold": 0.1,
+      "value": 0.03304440879090601,
+      "drifted": false
+    },
+    {
+      "column": "feature_30",
+      "method": "Wasserstein distance (normed)",
+      "threshold": 0.1,
+      "value": 0.06971350894343493,
+      "drifted": false
+    },
+    {
+      "column": "feature_31",
+      "method": "Wasserstein distance (normed)",
+      "threshold": 0.1,
+      "value": 0.02122290394688251,
+      "drifted": false
+    },
+    {
+      "column": "feature_32",
+      "method": "Wasserstein distance (normed)",
+      "threshold": 0.1,
+      "value": 0.05213203724113183,
+      "drifted": false
+    },
+    {
+      "column": "feature_33",
+      "method": "Wasserstein distance (normed)",
+      "threshold": 0.1,
+      "value": 0.03337204434392677,
+      "drifted": false
+    },
+    {
+      "column": "feature_34",
+      "method": "Wasserstein distance (normed)",
+      "threshold": 0.1,
+      "value": 0.024723996180378356,
+      "drifted": false
+    },
+    {
+      "column": "feature_35",
+      "method": "Wasserstein distance (normed)",
+      "threshold": 0.1,
+      "value": 0.025992740939585972,
+      "drifted": false
+    },
+    {
+      "column": "feature_36",
+      "method": "Wasserstein distance (normed)",
+      "threshold": 0.1,
+      "value": 0.05047187014875503,
+      "drifted": false
+    },
+    {
+      "column": "feature_37",
+      "method": "Wasserstein distance (normed)",
+      "threshold": 0.1,
+      "value": 0.03262775324347662,
+      "drifted": false
+    },
+    {
+      "column": "feature_38",
+      "method": "Wasserstein distance (normed)",
+      "threshold": 0.1,
+      "value": 0.025781469608351752,
+      "drifted": false
+    },
+    {
+      "column": "feature_39",
+      "method": "Wasserstein distance (normed)",
+      "threshold": 0.1,
+      "value": 0.03034573222234787,
+      "drifted": false
+    },
+    {
+      "column": "feature_40",
+      "method": "Wasserstein distance (normed)",
+      "threshold": 0.1,
+      "value": 0.01693076943818115,
+      "drifted": false
+    },
+    {
+      "column": "feature_41",
+      "method": "Wasserstein distance (normed)",
+      "threshold": 0.1,
+      "value": 0.017455596274060826,
+      "drifted": false
+    },
+    {
+      "column": "feature_42",
+      "method": "Wasserstein distance (normed)",
+      "threshold": 0.1,
+      "value": 0.01995675367218813,
+      "drifted": false
+    },
+    {
+      "column": "feature_43",
+      "method": "Wasserstein distance (normed)",
+      "threshold": 0.1,
+      "value": 0.02150088858889403,
+      "drifted": false
+    },
+    {
+      "column": "feature_44",
+      "method": "Wasserstein distance (normed)",
+      "threshold": 0.1,
+      "value": 0.033922577717713856,
+      "drifted": false
+    },
+    {
+      "column": "feature_45",
+      "method": "Wasserstein distance (normed)",
+      "threshold": 0.1,
+      "value": 0.06812951633921269,
+      "drifted": false
+    },
+    {
+      "column": "feature_46",
+      "method": "Wasserstein distance (normed)",
+      "threshold": 0.1,
+      "value": 0.039933302535360135,
+      "drifted": false
+    },
+    {
+      "column": "feature_47",
+      "method": "Wasserstein distance (normed)",
+      "threshold": 0.1,
+      "value": 0.07177449766680494,
+      "drifted": false
+    },
+    {
+      "column": "feature_48",
+      "method": "Wasserstein distance (normed)",
+      "threshold": 0.1,
+      "value": 0.026533663550671945,
+      "drifted": false
+    },
+    {
+      "column": "feature_49",
+      "method": "Wasserstein distance (normed)",
+      "threshold": 0.1,
+      "value": 0.03584136434151363,
+      "drifted": false
+    },
+    {
+      "column": "feature_50",
+      "method": "Wasserstein distance (normed)",
+      "threshold": 0.1,
+      "value": 0.08200497612051254,
+      "drifted": false
+    },
+    {
+      "column": "feature_51",
+      "method": "Wasserstein distance (normed)",
+      "threshold": 0.1,
+      "value": 0.020322357320659058,
+      "drifted": false
+    },
+    {
+      "column": "feature_52",
+      "method": "Wasserstein distance (normed)",
+      "threshold": 0.1,
+      "value": 0.027801763795916694,
+      "drifted": false
+    },
+    {
+      "column": "feature_53",
+      "method": "Wasserstein distance (normed)",
+      "threshold": 0.1,
+      "value": 0.03296750173906252,
+      "drifted": false
+    },
+    {
+      "column": "feature_54",
+      "method": "Wasserstein distance (normed)",
+      "threshold": 0.1,
+      "value": 0.037493289172128796,
+      "drifted": false
+    },
+    {
+      "column": "feature_55",
+      "method": "Wasserstein distance (normed)",
+      "threshold": 0.1,
+      "value": 0.0449009239397104,
+      "drifted": false
+    },
+    {
+      "column": "feature_56",
+      "method": "Wasserstein distance (normed)",
+      "threshold": 0.1,
+      "value": 0.02334498909054108,
+      "drifted": false
+    },
+    {
+      "column": "feature_57",
+      "method": "Wasserstein distance (normed)",
+      "threshold": 0.1,
+      "value": 0.03263304236275862,
+      "drifted": false
+    },
+    {
+      "column": "feature_58",
+      "method": "Wasserstein distance (normed)",
+      "threshold": 0.1,
+      "value": 0.01531172991659917,
+      "drifted": false
+    },
+    {
+      "column": "feature_59",
+      "method": "Wasserstein distance (normed)",
+      "threshold": 0.1,
+      "value": 0.02447791604944902,
+      "drifted": false
+    },
+    {
+      "column": "feature_60",
+      "method": "Wasserstein distance (normed)",
+      "threshold": 0.1,
+      "value": 0.02011491761039274,
+      "drifted": false
+    },
+    {
+      "column": "feature_61",
+      "method": "Wasserstein distance (normed)",
+      "threshold": 0.1,
+      "value": 0.02129101608682012,
+      "drifted": false
+    },
+    {
+      "column": "feature_62",
+      "method": "Wasserstein distance (normed)",
+      "threshold": 0.1,
+      "value": 0.021486738921976993,
+      "drifted": false
+    },
+    {
+      "column": "feature_63",
+      "method": "Wasserstein distance (normed)",
+      "threshold": 0.1,
+      "value": 0.01712841453971783,
+      "drifted": false
+    },
+    {
+      "column": "feature_64",
+      "method": "Wasserstein distance (normed)",
+      "threshold": 0.1,
+      "value": 0.09587223118662658,
+      "drifted": false
+    },
+    {
+      "column": "feature_65",
+      "method": "Wasserstein distance (normed)",
+      "threshold": 0.1,
+      "value": 0.027668962218368374,
+      "drifted": false
+    },
+    {
+      "column": "feature_66",
+      "method": "Wasserstein distance (normed)",
+      "threshold": 0.1,
+      "value": 0.0389048802675328,
+      "drifted": false
+    },
+    {
+      "column": "feature_67",
+      "method": "Wasserstein distance (normed)",
+      "threshold": 0.1,
+      "value": 0.02173979994407301,
+      "drifted": false
+    },
+    {
+      "column": "feature_68",
+      "method": "Wasserstein distance (normed)",
+      "threshold": 0.1,
+      "value": 0.034216432771750294,
+      "drifted": false
+    },
+    {
+      "column": "feature_69",
+      "method": "Wasserstein distance (normed)",
+      "threshold": 0.1,
+      "value": 0.02008275484040892,
+      "drifted": false
+    },
+    {
+      "column": "feature_70",
+      "method": "Wasserstein distance (normed)",
+      "threshold": 0.1,
+      "value": 0.07000893900543081,
+      "drifted": false
+    },
+    {
+      "column": "feature_71",
+      "method": "Wasserstein distance (normed)",
+      "threshold": 0.1,
+      "value": 0.038580781875371256,
+      "drifted": false
+    },
+    {
+      "column": "feature_72",
+      "method": "Wasserstein distance (normed)",
+      "threshold": 0.1,
+      "value": 0.022239683702909546,
+      "drifted": false
+    },
+    {
+      "column": "feature_73",
+      "method": "Wasserstein distance (normed)",
+      "threshold": 0.1,
+      "value": 0.031180455598929267,
+      "drifted": false
+    },
+    {
+      "column": "feature_74",
+      "method": "Wasserstein distance (normed)",
+      "threshold": 0.1,
+      "value": 0.01734172829515662,
+      "drifted": false
+    },
+    {
+      "column": "feature_75",
+      "method": "Wasserstein distance (normed)",
+      "threshold": 0.1,
+      "value": 0.04428787952638814,
+      "drifted": false
+    },
+    {
+      "column": "feature_76",
+      "method": "Wasserstein distance (normed)",
+      "threshold": 0.1,
+      "value": 0.0383667874666616,
+      "drifted": false
+    },
+    {
+      "column": "feature_77",
+      "method": "Wasserstein distance (normed)",
+      "threshold": 0.1,
+      "value": 0.08126578022798917,
+      "drifted": false
+    },
+    {
+      "column": "feature_78",
+      "method": "Wasserstein distance (normed)",
+      "threshold": 0.1,
+      "value": 0.03295405333210797,
+      "drifted": false
+    },
+    {
+      "column": "feature_79",
+      "method": "Wasserstein distance (normed)",
+      "threshold": 0.1,
+      "value": 0.05497838027515883,
+      "drifted": false
+    },
+    {
+      "column": "feature_80",
+      "method": "Wasserstein distance (normed)",
+      "threshold": 0.1,
+      "value": 0.045988625701110716,
+      "drifted": false
+    },
+    {
+      "column": "feature_81",
+      "method": "Wasserstein distance (normed)",
+      "threshold": 0.1,
+      "value": 0.030190656306973998,
+      "drifted": false
+    },
+    {
+      "column": "feature_82",
+      "method": "Wasserstein distance (normed)",
+      "threshold": 0.1,
+      "value": 0.032481464353837156,
+      "drifted": false
+    },
+    {
+      "column": "feature_83",
+      "method": "Wasserstein distance (normed)",
+      "threshold": 0.1,
+      "value": 0.06528819793872218,
+      "drifted": false
+    },
+    {
+      "column": "feature_84",
+      "method": "Wasserstein distance (normed)",
+      "threshold": 0.1,
+      "value": 0.03821439864445555,
+      "drifted": false
+    },
+    {
+      "column": "feature_85",
+      "method": "Wasserstein distance (normed)",
+      "threshold": 0.1,
+      "value": 0.04177006893770424,
+      "drifted": false
+    },
+    {
+      "column": "feature_86",
+      "method": "Wasserstein distance (normed)",
+      "threshold": 0.1,
+      "value": 0.017097300343178995,
+      "drifted": false
+    },
+    {
+      "column": "feature_87",
+      "method": "Wasserstein distance (normed)",
+      "threshold": 0.1,
+      "value": 0.01753359009055532,
+      "drifted": false
+    },
+    {
+      "column": "feature_88",
+      "method": "Wasserstein distance (normed)",
+      "threshold": 0.1,
+      "value": 0.053270213611219225,
+      "drifted": false
+    },
+    {
+      "column": "feature_89",
+      "method": "Wasserstein distance (normed)",
+      "threshold": 0.1,
+      "value": 0.021633703202046044,
+      "drifted": false
+    },
+    {
+      "column": "feature_90",
+      "method": "Wasserstein distance (normed)",
+      "threshold": 0.1,
+      "value": 0.04257525982552976,
+      "drifted": false
+    },
+    {
+      "column": "feature_91",
+      "method": "Wasserstein distance (normed)",
+      "threshold": 0.1,
+      "value": 0.05112717363726575,
+      "drifted": false
+    },
+    {
+      "column": "feature_92",
+      "method": "Wasserstein distance (normed)",
+      "threshold": 0.1,
+      "value": 0.02548148913804142,
+      "drifted": false
+    },
+    {
+      "column": "feature_93",
+      "method": "Wasserstein distance (normed)",
+      "threshold": 0.1,
+      "value": 0.02036801585277034,
+      "drifted": false
+    },
+    {
+      "column": "feature_94",
+      "method": "Wasserstein distance (normed)",
+      "threshold": 0.1,
+      "value": 0.02770899815739125,
+      "drifted": false
+    },
+    {
+      "column": "feature_95",
+      "method": "Wasserstein distance (normed)",
+      "threshold": 0.1,
+      "value": 0.01753710304890971,
+      "drifted": false
+    },
+    {
+      "column": "feature_96",
+      "method": "Wasserstein distance (normed)",
+      "threshold": 0.1,
+      "value": 0.05213153683998026,
+      "drifted": false
+    },
+    {
+      "column": "feature_97",
+      "method": "Wasserstein distance (normed)",
+      "threshold": 0.1,
+      "value": 0.05143237338579859,
+      "drifted": false
+    },
+    {
+      "column": "feature_98",
+      "method": "Wasserstein distance (normed)",
+      "threshold": 0.1,
+      "value": 0.030429408995516164,
+      "drifted": false
+    },
+    {
+      "column": "feature_99",
+      "method": "Wasserstein distance (normed)",
+      "threshold": 0.1,
+      "value": 0.026707360971422935,
+      "drifted": false
+    },
+    {
+      "column": "feature_100",
+      "method": "Wasserstein distance (normed)",
+      "threshold": 0.1,
+      "value": 0.018863542643243775,
+      "drifted": false
+    },
+    {
+      "column": "feature_101",
+      "method": "Wasserstein distance (normed)",
+      "threshold": 0.1,
+      "value": 0.0508772172351839,
+      "drifted": false
+    },
+    {
+      "column": "feature_102",
+      "method": "Wasserstein distance (normed)",
+      "threshold": 0.1,
+      "value": 0.029777480216767325,
+      "drifted": false
+    },
+    {
+      "column": "feature_103",
+      "method": "Wasserstein distance (normed)",
+      "threshold": 0.1,
+      "value": 0.04008855256934479,
+      "drifted": false
+    },
+    {
+      "column": "feature_104",
+      "method": "Wasserstein distance (normed)",
+      "threshold": 0.1,
+      "value": 0.04165279034599982,
+      "drifted": false
+    },
+    {
+      "column": "feature_105",
+      "method": "Wasserstein distance (normed)",
+      "threshold": 0.1,
+      "value": 0.07436035086350852,
+      "drifted": false
+    },
+    {
+      "column": "feature_106",
+      "method": "Wasserstein distance (normed)",
+      "threshold": 0.1,
+      "value": 0.08832332648928432,
+      "drifted": false
+    },
+    {
+      "column": "feature_107",
+      "method": "Wasserstein distance (normed)",
+      "threshold": 0.1,
+      "value": 0.04734161507961874,
+      "drifted": false
+    },
+    {
+      "column": "feature_108",
+      "method": "Wasserstein distance (normed)",
+      "threshold": 0.1,
+      "value": 0.019356930638999854,
+      "drifted": false
+    },
+    {
+      "column": "feature_109",
+      "method": "Wasserstein distance (normed)",
+      "threshold": 0.1,
+      "value": 0.036484305200982406,
+      "drifted": false
+    },
+    {
+      "column": "feature_110",
+      "method": "Wasserstein distance (normed)",
+      "threshold": 0.1,
+      "value": 0.018017826073438332,
+      "drifted": false
+    },
+    {
+      "column": "feature_111",
+      "method": "Wasserstein distance (normed)",
+      "threshold": 0.1,
+      "value": 1.0514556822124623,
+      "drifted": true
+    },
+    {
+      "column": "feature_112",
+      "method": "Wasserstein distance (normed)",
+      "threshold": 0.1,
+      "value": 0.023311530144995877,
+      "drifted": false
+    },
+    {
+      "column": "feature_113",
+      "method": "Wasserstein distance (normed)",
+      "threshold": 0.1,
+      "value": 0.023466331450687803,
+      "drifted": false
+    },
+    {
+      "column": "feature_114",
+      "method": "Wasserstein distance (normed)",
+      "threshold": 0.1,
+      "value": 0.02427370124986863,
+      "drifted": false
+    },
+    {
+      "column": "feature_115",
+      "method": "Wasserstein distance (normed)",
+      "threshold": 0.1,
+      "value": 0.02533796672248945,
+      "drifted": false
+    },
+    {
+      "column": "feature_116",
+      "method": "Wasserstein distance (normed)",
+      "threshold": 0.1,
+      "value": 0.04926127554241182,
+      "drifted": false
+    },
+    {
+      "column": "feature_117",
+      "method": "Wasserstein distance (normed)",
+      "threshold": 0.1,
+      "value": 0.07757473560071859,
+      "drifted": false
+    },
+    {
+      "column": "feature_118",
+      "method": "Wasserstein distance (normed)",
+      "threshold": 0.1,
+      "value": 0.026963404206623173,
+      "drifted": false
+    },
+    {
+      "column": "feature_119",
+      "method": "Wasserstein distance (normed)",
+      "threshold": 0.1,
+      "value": 0.070215262114211,
+      "drifted": false
+    },
+    {
+      "column": "feature_120",
+      "method": "Wasserstein distance (normed)",
+      "threshold": 0.1,
+      "value": 0.023617600845499947,
+      "drifted": false
+    },
+    {
+      "column": "feature_121",
+      "method": "Wasserstein distance (normed)",
+      "threshold": 0.1,
+      "value": 0.02588825186063173,
+      "drifted": false
+    },
+    {
+      "column": "feature_122",
+      "method": "Wasserstein distance (normed)",
+      "threshold": 0.1,
+      "value": 0.027970567121076387,
+      "drifted": false
+    },
+    {
+      "column": "feature_123",
+      "method": "Wasserstein distance (normed)",
+      "threshold": 0.1,
+      "value": 0.037185605758757206,
+      "drifted": false
+    },
+    {
+      "column": "feature_124",
+      "method": "Wasserstein distance (normed)",
+      "threshold": 0.1,
+      "value": 0.040635243450192794,
+      "drifted": false
+    },
+    {
+      "column": "feature_125",
+      "method": "Wasserstein distance (normed)",
+      "threshold": 0.1,
+      "value": 0.037029042770831654,
+      "drifted": false
+    },
+    {
+      "column": "feature_126",
+      "method": "Wasserstein distance (normed)",
+      "threshold": 0.1,
+      "value": 0.04969819946137799,
+      "drifted": false
+    },
+    {
+      "column": "feature_127",
+      "method": "Wasserstein distance (normed)",
+      "threshold": 0.1,
+      "value": 0.029341090721189636,
+      "drifted": false
+    },
+    {
+      "column": "feature_128",
+      "method": "Wasserstein distance (normed)",
+      "threshold": 0.1,
+      "value": 0.06830231987666921,
+      "drifted": false
+    },
+    {
+      "column": "feature_129",
+      "method": "Wasserstein distance (normed)",
+      "threshold": 0.1,
+      "value": 0.033245767030796375,
+      "drifted": false
+    },
+    {
+      "column": "feature_130",
+      "method": "Wasserstein distance (normed)",
+      "threshold": 0.1,
+      "value": 0.04594178112478538,
+      "drifted": false
+    },
+    {
+      "column": "feature_131",
+      "method": "Wasserstein distance (normed)",
+      "threshold": 0.1,
+      "value": 0.024108524912843595,
+      "drifted": false
+    },
+    {
+      "column": "feature_132",
+      "method": "Wasserstein distance (normed)",
+      "threshold": 0.1,
+      "value": 0.016543593554734188,
+      "drifted": false
+    },
+    {
+      "column": "feature_133",
+      "method": "Wasserstein distance (normed)",
+      "threshold": 0.1,
+      "value": 0.027864546797372578,
+      "drifted": false
+    },
+    {
+      "column": "feature_134",
+      "method": "Wasserstein distance (normed)",
+      "threshold": 0.1,
+      "value": 0.023005142960713418,
+      "drifted": false
+    },
+    {
+      "column": "feature_135",
+      "method": "Wasserstein distance (normed)",
+      "threshold": 0.1,
+      "value": 0.022438586087521376,
+      "drifted": false
+    },
+    {
+      "column": "feature_136",
+      "method": "Wasserstein distance (normed)",
+      "threshold": 0.1,
+      "value": 0.022931944655436846,
+      "drifted": false
+    },
+    {
+      "column": "feature_137",
+      "method": "Wasserstein distance (normed)",
+      "threshold": 0.1,
+      "value": 0.031536208242717696,
+      "drifted": false
+    },
+    {
+      "column": "feature_138",
+      "method": "Wasserstein distance (normed)",
+      "threshold": 0.1,
+      "value": 0.03752220056944473,
+      "drifted": false
+    },
+    {
+      "column": "feature_139",
+      "method": "Wasserstein distance (normed)",
+      "threshold": 0.1,
+      "value": 0.03371586882305526,
+      "drifted": false
+    },
+    {
+      "column": "feature_140",
+      "method": "Wasserstein distance (normed)",
+      "threshold": 0.1,
+      "value": 0.058437777935426434,
+      "drifted": false
+    },
+    {
+      "column": "feature_141",
+      "method": "Wasserstein distance (normed)",
+      "threshold": 0.1,
+      "value": 0.055514904089128264,
+      "drifted": false
+    },
+    {
+      "column": "feature_142",
+      "method": "Wasserstein distance (normed)",
+      "threshold": 0.1,
+      "value": 0.05088152892815182,
+      "drifted": false
+    },
+    {
+      "column": "feature_143",
+      "method": "Wasserstein distance (normed)",
+      "threshold": 0.1,
+      "value": 0.04823071236019808,
+      "drifted": false
+    },
+    {
+      "column": "feature_144",
+      "method": "Wasserstein distance (normed)",
+      "threshold": 0.1,
+      "value": 0.027853794374368693,
+      "drifted": false
+    },
+    {
+      "column": "feature_145",
+      "method": "Wasserstein distance (normed)",
+      "threshold": 0.1,
+      "value": 0.035921506914609824,
+      "drifted": false
+    },
+    {
+      "column": "feature_146",
+      "method": "Wasserstein distance (normed)",
+      "threshold": 0.1,
+      "value": 0.05029919629961737,
+      "drifted": false
+    },
+    {
+      "column": "feature_147",
+      "method": "Wasserstein distance (normed)",
+      "threshold": 0.1,
+      "value": 0.08069471275989841,
+      "drifted": false
+    },
+    {
+      "column": "feature_148",
+      "method": "Wasserstein distance (normed)",
+      "threshold": 0.1,
+      "value": 0.03189876311977709,
+      "drifted": false
+    },
+    {
+      "column": "feature_149",
+      "method": "Wasserstein distance (normed)",
+      "threshold": 0.1,
+      "value": 0.027684014565846224,
+      "drifted": false
+    },
+    {
+      "column": "feature_150",
+      "method": "Wasserstein distance (normed)",
+      "threshold": 0.1,
+      "value": 0.03377377642420899,
+      "drifted": false
+    },
+    {
+      "column": "feature_151",
+      "method": "Wasserstein distance (normed)",
+      "threshold": 0.1,
+      "value": 0.0329291658786726,
+      "drifted": false
+    },
+    {
+      "column": "feature_152",
+      "method": "Wasserstein distance (normed)",
+      "threshold": 0.1,
+      "value": 0.02665584255660447,
+      "drifted": false
+    },
+    {
+      "column": "feature_153",
+      "method": "Wasserstein distance (normed)",
+      "threshold": 0.1,
+      "value": 0.02476610697452037,
+      "drifted": false
+    },
+    {
+      "column": "feature_154",
+      "method": "Wasserstein distance (normed)",
+      "threshold": 0.1,
+      "value": 0.026893550259455654,
+      "drifted": false
+    },
+    {
+      "column": "feature_155",
+      "method": "Wasserstein distance (normed)",
+      "threshold": 0.1,
+      "value": 0.0339620346070125,
+      "drifted": false
+    },
+    {
+      "column": "feature_156",
+      "method": "Wasserstein distance (normed)",
+      "threshold": 0.1,
+      "value": 0.048220132019150715,
+      "drifted": false
+    },
+    {
+      "column": "feature_157",
+      "method": "Wasserstein distance (normed)",
+      "threshold": 0.1,
+      "value": 0.05865758174969225,
+      "drifted": false
+    },
+    {
+      "column": "feature_158",
+      "method": "Wasserstein distance (normed)",
+      "threshold": 0.1,
+      "value": 0.016906655628591137,
+      "drifted": false
+    },
+    {
+      "column": "feature_159",
+      "method": "Wasserstein distance (normed)",
+      "threshold": 0.1,
+      "value": 0.07295551195534096,
+      "drifted": false
+    },
+    {
+      "column": "feature_160",
+      "method": "Wasserstein distance (normed)",
+      "threshold": 0.1,
+      "value": 0.05665348715598369,
+      "drifted": false
+    },
+    {
+      "column": "feature_161",
+      "method": "Wasserstein distance (normed)",
+      "threshold": 0.1,
+      "value": 0.23284946412954352,
+      "drifted": true
+    },
+    {
+      "column": "feature_162",
+      "method": "Wasserstein distance (normed)",
+      "threshold": 0.1,
+      "value": 0.029191368964681542,
+      "drifted": false
+    },
+    {
+      "column": "feature_163",
+      "method": "Wasserstein distance (normed)",
+      "threshold": 0.1,
+      "value": 0.21898923869283385,
+      "drifted": true
+    },
+    {
+      "column": "feature_164",
+      "method": "Wasserstein distance (normed)",
+      "threshold": 0.1,
+      "value": 0.02921122002293544,
+      "drifted": false
+    },
+    {
+      "column": "feature_165",
+      "method": "Wasserstein distance (normed)",
+      "threshold": 0.1,
+      "value": 0.05754627888216939,
+      "drifted": false
+    },
+    {
+      "column": "feature_166",
+      "method": "Wasserstein distance (normed)",
+      "threshold": 0.1,
+      "value": 0.09514263265556183,
+      "drifted": false
+    },
+    {
+      "column": "feature_167",
+      "method": "Wasserstein distance (normed)",
+      "threshold": 0.1,
+      "value": 0.024290995157227,
+      "drifted": false
+    },
+    {
+      "column": "feature_168",
+      "method": "Wasserstein distance (normed)",
+      "threshold": 0.1,
+      "value": 0.018420762792724477,
+      "drifted": false
+    },
+    {
+      "column": "feature_169",
+      "method": "Wasserstein distance (normed)",
+      "threshold": 0.1,
+      "value": 0.02318476412028594,
+      "drifted": false
+    },
+    {
+      "column": "feature_170",
+      "method": "Wasserstein distance (normed)",
+      "threshold": 0.1,
+      "value": 0.038334336701305184,
+      "drifted": false
+    },
+    {
+      "column": "feature_171",
+      "method": "Wasserstein distance (normed)",
+      "threshold": 0.1,
+      "value": 0.05131275582453153,
+      "drifted": false
+    },
+    {
+      "column": "feature_172",
+      "method": "Wasserstein distance (normed)",
+      "threshold": 0.1,
+      "value": 0.04915755931665509,
+      "drifted": false
+    },
+    {
+      "column": "feature_173",
+      "method": "Wasserstein distance (normed)",
+      "threshold": 0.1,
+      "value": 0.02162353843431361,
+      "drifted": false
+    },
+    {
+      "column": "feature_174",
+      "method": "Wasserstein distance (normed)",
+      "threshold": 0.1,
+      "value": 0.04869205200208635,
+      "drifted": false
+    },
+    {
+      "column": "feature_175",
+      "method": "Wasserstein distance (normed)",
+      "threshold": 0.1,
+      "value": 0.03772609798527183,
+      "drifted": false
+    },
+    {
+      "column": "feature_176",
+      "method": "Wasserstein distance (normed)",
+      "threshold": 0.1,
+      "value": 0.023843534209011197,
+      "drifted": false
+    },
+    {
+      "column": "feature_177",
+      "method": "Wasserstein distance (normed)",
+      "threshold": 0.1,
+      "value": 0.02009066289782703,
+      "drifted": false
+    },
+    {
+      "column": "feature_178",
+      "method": "Wasserstein distance (normed)",
+      "threshold": 0.1,
+      "value": 0.028069368455731342,
+      "drifted": false
+    },
+    {
+      "column": "feature_179",
+      "method": "Wasserstein distance (normed)",
+      "threshold": 0.1,
+      "value": 0.02095839522995138,
+      "drifted": false
+    },
+    {
+      "column": "feature_180",
+      "method": "Wasserstein distance (normed)",
+      "threshold": 0.1,
+      "value": 0.02064627931635318,
+      "drifted": false
+    },
+    {
+      "column": "feature_181",
+      "method": "Wasserstein distance (normed)",
+      "threshold": 0.1,
+      "value": 0.020001151464678804,
+      "drifted": false
+    },
+    {
+      "column": "feature_182",
+      "method": "Wasserstein distance (normed)",
+      "threshold": 0.1,
+      "value": 0.08132124919213116,
+      "drifted": false
+    },
+    {
+      "column": "feature_183",
+      "method": "Wasserstein distance (normed)",
+      "threshold": 0.1,
+      "value": 0.05156473041350209,
+      "drifted": false
+    },
+    {
+      "column": "feature_184",
+      "method": "Wasserstein distance (normed)",
+      "threshold": 0.1,
+      "value": 0.10514809081156222,
+      "drifted": true
+    },
+    {
+      "column": "feature_185",
+      "method": "Wasserstein distance (normed)",
+      "threshold": 0.1,
+      "value": 0.050003430920597246,
+      "drifted": false
+    },
+    {
+      "column": "feature_186",
+      "method": "Wasserstein distance (normed)",
+      "threshold": 0.1,
+      "value": 0.04674776795634185,
+      "drifted": false
+    },
+    {
+      "column": "feature_187",
+      "method": "Wasserstein distance (normed)",
+      "threshold": 0.1,
+      "value": 0.04459412752670898,
+      "drifted": false
+    },
+    {
+      "column": "feature_188",
+      "method": "Wasserstein distance (normed)",
+      "threshold": 0.1,
+      "value": 0.03297981090565075,
+      "drifted": false
+    },
+    {
+      "column": "feature_189",
+      "method": "Wasserstein distance (normed)",
+      "threshold": 0.1,
+      "value": 0.028738235470269602,
+      "drifted": false
+    },
+    {
+      "column": "feature_190",
+      "method": "Wasserstein distance (normed)",
+      "threshold": 0.1,
+      "value": 0.020567878476187226,
+      "drifted": false
+    },
+    {
+      "column": "feature_191",
+      "method": "Wasserstein distance (normed)",
+      "threshold": 0.1,
+      "value": 0.0353197745954848,
+      "drifted": false
+    },
+    {
+      "column": "feature_192",
+      "method": "Wasserstein distance (normed)",
+      "threshold": 0.1,
+      "value": 0.052746115834718554,
+      "drifted": false
+    },
+    {
+      "column": "feature_193",
+      "method": "Wasserstein distance (normed)",
+      "threshold": 0.1,
+      "value": 0.031642916541088265,
+      "drifted": false
+    },
+    {
+      "column": "feature_194",
+      "method": "Wasserstein distance (normed)",
+      "threshold": 0.1,
+      "value": 0.02995402229248192,
+      "drifted": false
+    },
+    {
+      "column": "feature_195",
+      "method": "Wasserstein distance (normed)",
+      "threshold": 0.1,
+      "value": 0.02955628388914991,
+      "drifted": false
+    },
+    {
+      "column": "feature_196",
+      "method": "Wasserstein distance (normed)",
+      "threshold": 0.1,
+      "value": 0.019808731907703204,
+      "drifted": false
+    },
+    {
+      "column": "feature_197",
+      "method": "Wasserstein distance (normed)",
+      "threshold": 0.1,
+      "value": 0.021294892880504613,
+      "drifted": false
+    },
+    {
+      "column": "feature_198",
+      "method": "Wasserstein distance (normed)",
+      "threshold": 0.1,
+      "value": 0.07870230091667146,
+      "drifted": false
+    },
+    {
+      "column": "feature_199",
+      "method": "Wasserstein distance (normed)",
+      "threshold": 0.1,
+      "value": 0.01638865118826865,
+      "drifted": false
+    },
+    {
+      "column": "feature_200",
+      "method": "Wasserstein distance (normed)",
+      "threshold": 0.1,
+      "value": 0.022544406918097934,
+      "drifted": false
+    },
+    {
+      "column": "feature_201",
+      "method": "Wasserstein distance (normed)",
+      "threshold": 0.1,
+      "value": 0.03266204557610336,
+      "drifted": false
+    },
+    {
+      "column": "feature_202",
+      "method": "Wasserstein distance (normed)",
+      "threshold": 0.1,
+      "value": 0.13362932612081377,
+      "drifted": true
+    },
+    {
+      "column": "feature_203",
+      "method": "Wasserstein distance (normed)",
+      "threshold": 0.1,
+      "value": 0.025233821187660637,
+      "drifted": false
+    },
+    {
+      "column": "feature_204",
+      "method": "Wasserstein distance (normed)",
+      "threshold": 0.1,
+      "value": 0.05824937268712029,
+      "drifted": false
+    },
+    {
+      "column": "feature_205",
+      "method": "Wasserstein distance (normed)",
+      "threshold": 0.1,
+      "value": 0.028639201597507553,
+      "drifted": false
+    },
+    {
+      "column": "feature_206",
+      "method": "Wasserstein distance (normed)",
+      "threshold": 0.1,
+      "value": 0.018808953780357608,
+      "drifted": false
+    },
+    {
+      "column": "feature_207",
+      "method": "Wasserstein distance (normed)",
+      "threshold": 0.1,
+      "value": 0.023032712617134497,
+      "drifted": false
+    },
+    {
+      "column": "feature_208",
+      "method": "Wasserstein distance (normed)",
+      "threshold": 0.1,
+      "value": 0.023031374630695184,
+      "drifted": false
+    },
+    {
+      "column": "feature_209",
+      "method": "Wasserstein distance (normed)",
+      "threshold": 0.1,
+      "value": 0.02872219159930881,
+      "drifted": false
+    },
+    {
+      "column": "feature_210",
+      "method": "Wasserstein distance (normed)",
+      "threshold": 0.1,
+      "value": 0.01652208118232471,
+      "drifted": false
+    },
+    {
+      "column": "feature_211",
+      "method": "Wasserstein distance (normed)",
+      "threshold": 0.1,
+      "value": 0.02889723548978295,
+      "drifted": false
+    },
+    {
+      "column": "feature_212",
+      "method": "Wasserstein distance (normed)",
+      "threshold": 0.1,
+      "value": 0.026337158616068425,
+      "drifted": false
+    },
+    {
+      "column": "feature_213",
+      "method": "Wasserstein distance (normed)",
+      "threshold": 0.1,
+      "value": 0.04003893650008704,
+      "drifted": false
+    },
+    {
+      "column": "feature_214",
+      "method": "Wasserstein distance (normed)",
+      "threshold": 0.1,
+      "value": 0.023763431238618484,
+      "drifted": false
+    },
+    {
+      "column": "feature_215",
+      "method": "Wasserstein distance (normed)",
+      "threshold": 0.1,
+      "value": 0.04150201454080088,
+      "drifted": false
+    },
+    {
+      "column": "feature_216",
+      "method": "Wasserstein distance (normed)",
+      "threshold": 0.1,
+      "value": 0.021961060403240428,
+      "drifted": false
+    },
+    {
+      "column": "feature_217",
+      "method": "Wasserstein distance (normed)",
+      "threshold": 0.1,
+      "value": 0.024855441108655955,
+      "drifted": false
+    },
+    {
+      "column": "feature_218",
+      "method": "Wasserstein distance (normed)",
+      "threshold": 0.1,
+      "value": 0.0310268712312394,
+      "drifted": false
+    },
+    {
+      "column": "feature_219",
+      "method": "Wasserstein distance (normed)",
+      "threshold": 0.1,
+      "value": 0.030547702440275517,
+      "drifted": false
+    },
+    {
+      "column": "feature_220",
+      "method": "Wasserstein distance (normed)",
+      "threshold": 0.1,
+      "value": 0.025577962358368466,
+      "drifted": false
+    },
+    {
+      "column": "feature_221",
+      "method": "Wasserstein distance (normed)",
+      "threshold": 0.1,
+      "value": 0.08645999683843598,
+      "drifted": false
+    },
+    {
+      "column": "feature_222",
+      "method": "Wasserstein distance (normed)",
+      "threshold": 0.1,
+      "value": 0.02576602217745592,
+      "drifted": false
+    },
+    {
+      "column": "feature_223",
+      "method": "Wasserstein distance (normed)",
+      "threshold": 0.1,
+      "value": 0.049915920874397696,
+      "drifted": false
+    },
+    {
+      "column": "feature_224",
+      "method": "Wasserstein distance (normed)",
+      "threshold": 0.1,
+      "value": 0.04150875308370335,
+      "drifted": false
+    },
+    {
+      "column": "feature_225",
+      "method": "Wasserstein distance (normed)",
+      "threshold": 0.1,
+      "value": 0.029847746975403704,
+      "drifted": false
+    },
+    {
+      "column": "feature_226",
+      "method": "Wasserstein distance (normed)",
+      "threshold": 0.1,
+      "value": 0.024573564151675702,
+      "drifted": false
+    },
+    {
+      "column": "feature_227",
+      "method": "Wasserstein distance (normed)",
+      "threshold": 0.1,
+      "value": 0.021511982452382596,
+      "drifted": false
+    },
+    {
+      "column": "feature_228",
+      "method": "Wasserstein distance (normed)",
+      "threshold": 0.1,
+      "value": 0.13820029249271035,
+      "drifted": true
+    },
+    {
+      "column": "feature_229",
+      "method": "Wasserstein distance (normed)",
+      "threshold": 0.1,
+      "value": 0.028366130371538557,
+      "drifted": false
+    },
+    {
+      "column": "feature_230",
+      "method": "Wasserstein distance (normed)",
+      "threshold": 0.1,
+      "value": 0.025971728457425673,
+      "drifted": false
+    },
+    {
+      "column": "feature_231",
+      "method": "Wasserstein distance (normed)",
+      "threshold": 0.1,
+      "value": 0.02577658943439171,
+      "drifted": false
+    },
+    {
+      "column": "feature_232",
+      "method": "Wasserstein distance (normed)",
+      "threshold": 0.1,
+      "value": 0.022549731916467218,
+      "drifted": false
+    },
+    {
+      "column": "feature_233",
+      "method": "Wasserstein distance (normed)",
+      "threshold": 0.1,
+      "value": 0.05547082352899902,
+      "drifted": false
+    },
+    {
+      "column": "feature_234",
+      "method": "Wasserstein distance (normed)",
+      "threshold": 0.1,
+      "value": 0.033508611470156206,
+      "drifted": false
+    },
+    {
+      "column": "feature_235",
+      "method": "Wasserstein distance (normed)",
+      "threshold": 0.1,
+      "value": 0.03676797455032146,
+      "drifted": false
+    },
+    {
+      "column": "feature_236",
+      "method": "Wasserstein distance (normed)",
+      "threshold": 0.1,
+      "value": 0.02107811382424119,
+      "drifted": false
+    },
+    {
+      "column": "feature_237",
+      "method": "Wasserstein distance (normed)",
+      "threshold": 0.1,
+      "value": 0.033807238893909373,
+      "drifted": false
+    },
+    {
+      "column": "feature_238",
+      "method": "Wasserstein distance (normed)",
+      "threshold": 0.1,
+      "value": 0.02982422393749641,
+      "drifted": false
+    },
+    {
+      "column": "feature_239",
+      "method": "Wasserstein distance (normed)",
+      "threshold": 0.1,
+      "value": 0.03914514014086437,
+      "drifted": false
+    },
+    {
+      "column": "feature_240",
+      "method": "Wasserstein distance (normed)",
+      "threshold": 0.1,
+      "value": 0.03581478365768137,
+      "drifted": false
+    },
+    {
+      "column": "feature_241",
+      "method": "Wasserstein distance (normed)",
+      "threshold": 0.1,
+      "value": 0.026300971082521184,
+      "drifted": false
+    },
+    {
+      "column": "feature_242",
+      "method": "Wasserstein distance (normed)",
+      "threshold": 0.1,
+      "value": 0.02525084954109173,
+      "drifted": false
+    },
+    {
+      "column": "feature_243",
+      "method": "Wasserstein distance (normed)",
+      "threshold": 0.1,
+      "value": 0.04785958004494605,
+      "drifted": false
+    },
+    {
+      "column": "feature_244",
+      "method": "Wasserstein distance (normed)",
+      "threshold": 0.1,
+      "value": 0.01876310805304793,
+      "drifted": false
+    },
+    {
+      "column": "feature_245",
+      "method": "Wasserstein distance (normed)",
+      "threshold": 0.1,
+      "value": 0.017955445067408267,
+      "drifted": false
+    },
+    {
+      "column": "feature_246",
+      "method": "Wasserstein distance (normed)",
+      "threshold": 0.1,
+      "value": 0.031875805933009205,
+      "drifted": false
+    },
+    {
+      "column": "feature_247",
+      "method": "Wasserstein distance (normed)",
+      "threshold": 0.1,
+      "value": 0.023778215877970472,
+      "drifted": false
+    },
+    {
+      "column": "feature_248",
+      "method": "Wasserstein distance (normed)",
+      "threshold": 0.1,
+      "value": 0.020358167799270074,
+      "drifted": false
+    },
+    {
+      "column": "feature_249",
+      "method": "Wasserstein distance (normed)",
+      "threshold": 0.1,
+      "value": 0.08003728670111501,
+      "drifted": false
+    },
+    {
+      "column": "feature_250",
+      "method": "Wasserstein distance (normed)",
+      "threshold": 0.1,
+      "value": 0.044872665814759474,
+      "drifted": false
+    },
+    {
+      "column": "feature_251",
+      "method": "Wasserstein distance (normed)",
+      "threshold": 0.1,
+      "value": 0.015460228546831217,
+      "drifted": false
+    },
+    {
+      "column": "feature_252",
+      "method": "Wasserstein distance (normed)",
+      "threshold": 0.1,
+      "value": 0.026169424999426368,
+      "drifted": false
+    },
+    {
+      "column": "feature_253",
+      "method": "Wasserstein distance (normed)",
+      "threshold": 0.1,
+      "value": 0.03620709553844334,
+      "drifted": false
+    },
+    {
+      "column": "feature_254",
+      "method": "Wasserstein distance (normed)",
+      "threshold": 0.1,
+      "value": 0.03039873373535819,
+      "drifted": false
+    },
+    {
+      "column": "feature_255",
+      "method": "Wasserstein distance (normed)",
+      "threshold": 0.1,
+      "value": 0.024594069789381133,
+      "drifted": false
+    },
+    {
+      "column": "feature_256",
+      "method": "Wasserstein distance (normed)",
+      "threshold": 0.1,
+      "value": 0.050957029552696806,
+      "drifted": false
+    },
+    {
+      "column": "feature_257",
+      "method": "Wasserstein distance (normed)",
+      "threshold": 0.1,
+      "value": 0.05427764344736928,
+      "drifted": false
+    },
+    {
+      "column": "feature_258",
+      "method": "Wasserstein distance (normed)",
+      "threshold": 0.1,
+      "value": 0.023437688873253495,
+      "drifted": false
+    },
+    {
+      "column": "feature_259",
+      "method": "Wasserstein distance (normed)",
+      "threshold": 0.1,
+      "value": 0.045040104985584466,
+      "drifted": false
+    },
+    {
+      "column": "feature_260",
+      "method": "Wasserstein distance (normed)",
+      "threshold": 0.1,
+      "value": 0.018387501578226023,
+      "drifted": false
+    },
+    {
+      "column": "feature_261",
+      "method": "Wasserstein distance (normed)",
+      "threshold": 0.1,
+      "value": 0.027690287193266352,
+      "drifted": false
+    },
+    {
+      "column": "feature_262",
+      "method": "Wasserstein distance (normed)",
+      "threshold": 0.1,
+      "value": 0.02811872894098604,
+      "drifted": false
+    },
+    {
+      "column": "feature_263",
+      "method": "Wasserstein distance (normed)",
+      "threshold": 0.1,
+      "value": 0.01995772821229035,
+      "drifted": false
+    },
+    {
+      "column": "feature_264",
+      "method": "Wasserstein distance (normed)",
+      "threshold": 0.1,
+      "value": 0.045199385044560336,
+      "drifted": false
+    },
+    {
+      "column": "feature_265",
+      "method": "Wasserstein distance (normed)",
+      "threshold": 0.1,
+      "value": 1.0525460085152045,
+      "drifted": true
+    },
+    {
+      "column": "feature_266",
+      "method": "Wasserstein distance (normed)",
+      "threshold": 0.1,
+      "value": 0.016266051915546892,
+      "drifted": false
+    },
+    {
+      "column": "feature_267",
+      "method": "Wasserstein distance (normed)",
+      "threshold": 0.1,
+      "value": 0.020652926680594614,
+      "drifted": false
+    },
+    {
+      "column": "feature_268",
+      "method": "Wasserstein distance (normed)",
+      "threshold": 0.1,
+      "value": 0.06248350983365139,
+      "drifted": false
+    },
+    {
+      "column": "feature_269",
+      "method": "Wasserstein distance (normed)",
+      "threshold": 0.1,
+      "value": 0.019197806650927202,
+      "drifted": false
+    },
+    {
+      "column": "feature_270",
+      "method": "Wasserstein distance (normed)",
+      "threshold": 0.1,
+      "value": 0.03942218610768455,
+      "drifted": false
+    },
+    {
+      "column": "feature_271",
+      "method": "Wasserstein distance (normed)",
+      "threshold": 0.1,
+      "value": 0.019555873031166623,
+      "drifted": false
+    },
+    {
+      "column": "feature_272",
+      "method": "Wasserstein distance (normed)",
+      "threshold": 0.1,
+      "value": 0.03507931062910018,
+      "drifted": false
+    },
+    {
+      "column": "feature_273",
+      "method": "Wasserstein distance (normed)",
+      "threshold": 0.1,
+      "value": 0.07071311453424245,
+      "drifted": false
+    },
+    {
+      "column": "feature_274",
+      "method": "Wasserstein distance (normed)",
+      "threshold": 0.1,
+      "value": 0.01848626168005681,
+      "drifted": false
+    },
+    {
+      "column": "feature_275",
+      "method": "Wasserstein distance (normed)",
+      "threshold": 0.1,
+      "value": 0.023789304836572194,
+      "drifted": false
+    },
+    {
+      "column": "feature_276",
+      "method": "Wasserstein distance (normed)",
+      "threshold": 0.1,
+      "value": 0.06780847389789747,
+      "drifted": false
+    },
+    {
+      "column": "feature_277",
+      "method": "Wasserstein distance (normed)",
+      "threshold": 0.1,
+      "value": 0.04609756764386483,
+      "drifted": false
+    },
+    {
+      "column": "feature_278",
+      "method": "Wasserstein distance (normed)",
+      "threshold": 0.1,
+      "value": 0.027893166483989564,
+      "drifted": false
+    },
+    {
+      "column": "feature_279",
+      "method": "Wasserstein distance (normed)",
+      "threshold": 0.1,
+      "value": 0.021649491616613715,
+      "drifted": false
+    },
+    {
+      "column": "feature_280",
+      "method": "Wasserstein distance (normed)",
+      "threshold": 0.1,
+      "value": 0.02353035143107899,
+      "drifted": false
+    },
+    {
+      "column": "feature_281",
+      "method": "Wasserstein distance (normed)",
+      "threshold": 0.1,
+      "value": 0.03871619460154724,
+      "drifted": false
+    },
+    {
+      "column": "feature_282",
+      "method": "Wasserstein distance (normed)",
+      "threshold": 0.1,
+      "value": 0.01196800995542608,
+      "drifted": false
+    },
+    {
+      "column": "feature_283",
+      "method": "Wasserstein distance (normed)",
+      "threshold": 0.1,
+      "value": 0.028111782986025517,
+      "drifted": false
+    },
+    {
+      "column": "feature_284",
+      "method": "Wasserstein distance (normed)",
+      "threshold": 0.1,
+      "value": 0.020577130836844187,
+      "drifted": false
+    },
+    {
+      "column": "feature_285",
+      "method": "Wasserstein distance (normed)",
+      "threshold": 0.1,
+      "value": 0.02924077457388405,
+      "drifted": false
+    },
+    {
+      "column": "feature_286",
+      "method": "Wasserstein distance (normed)",
+      "threshold": 0.1,
+      "value": 0.08499881549724461,
+      "drifted": false
+    },
+    {
+      "column": "feature_287",
+      "method": "Wasserstein distance (normed)",
+      "threshold": 0.1,
+      "value": 0.03428790030169461,
+      "drifted": false
+    },
+    {
+      "column": "feature_288",
+      "method": "Wasserstein distance (normed)",
+      "threshold": 0.1,
+      "value": 0.0355345208391524,
+      "drifted": false
+    },
+    {
+      "column": "feature_289",
+      "method": "Wasserstein distance (normed)",
+      "threshold": 0.1,
+      "value": 0.049071216026322084,
+      "drifted": false
+    },
+    {
+      "column": "feature_290",
+      "method": "Wasserstein distance (normed)",
+      "threshold": 0.1,
+      "value": 0.04575527141232754,
+      "drifted": false
+    },
+    {
+      "column": "feature_291",
+      "method": "Wasserstein distance (normed)",
+      "threshold": 0.1,
+      "value": 0.030665511613012498,
+      "drifted": false
+    },
+    {
+      "column": "feature_292",
+      "method": "Wasserstein distance (normed)",
+      "threshold": 0.1,
+      "value": 0.029268862982310913,
+      "drifted": false
+    },
+    {
+      "column": "feature_293",
+      "method": "Wasserstein distance (normed)",
+      "threshold": 0.1,
+      "value": 0.016036702009437402,
+      "drifted": false
+    },
+    {
+      "column": "feature_294",
+      "method": "Wasserstein distance (normed)",
+      "threshold": 0.1,
+      "value": 0.016134185602854005,
+      "drifted": false
+    },
+    {
+      "column": "feature_295",
+      "method": "Wasserstein distance (normed)",
+      "threshold": 0.1,
+      "value": 0.027184337006856418,
+      "drifted": false
+    },
+    {
+      "column": "feature_296",
+      "method": "Wasserstein distance (normed)",
+      "threshold": 0.1,
+      "value": 0.015488178866264015,
+      "drifted": false
+    },
+    {
+      "column": "feature_297",
+      "method": "Wasserstein distance (normed)",
+      "threshold": 0.1,
+      "value": 0.12363087490205381,
+      "drifted": true
+    },
+    {
+      "column": "feature_298",
+      "method": "Wasserstein distance (normed)",
+      "threshold": 0.1,
+      "value": 0.026772062105361052,
+      "drifted": false
+    },
+    {
+      "column": "feature_299",
+      "method": "Wasserstein distance (normed)",
+      "threshold": 0.1,
+      "value": 0.021240074338155703,
+      "drifted": false
+    },
+    {
+      "column": "feature_300",
+      "method": "Wasserstein distance (normed)",
+      "threshold": 0.1,
+      "value": 0.1340572371419728,
+      "drifted": true
+    },
+    {
+      "column": "feature_301",
+      "method": "Wasserstein distance (normed)",
+      "threshold": 0.1,
+      "value": 0.01946738567359037,
+      "drifted": false
+    },
+    {
+      "column": "feature_302",
+      "method": "Wasserstein distance (normed)",
+      "threshold": 0.1,
+      "value": 0.060439874663856696,
+      "drifted": false
+    },
+    {
+      "column": "feature_303",
+      "method": "Wasserstein distance (normed)",
+      "threshold": 0.1,
+      "value": 0.03746358175234195,
+      "drifted": false
+    },
+    {
+      "column": "feature_304",
+      "method": "Wasserstein distance (normed)",
+      "threshold": 0.1,
+      "value": 0.07206773837298404,
+      "drifted": false
+    },
+    {
+      "column": "feature_305",
+      "method": "Wasserstein distance (normed)",
+      "threshold": 0.1,
+      "value": 0.0396213283488858,
+      "drifted": false
+    },
+    {
+      "column": "feature_306",
+      "method": "Wasserstein distance (normed)",
+      "threshold": 0.1,
+      "value": 0.02634711459689142,
+      "drifted": false
+    },
+    {
+      "column": "feature_307",
+      "method": "Wasserstein distance (normed)",
+      "threshold": 0.1,
+      "value": 0.017818629291620564,
+      "drifted": false
+    },
+    {
+      "column": "feature_308",
+      "method": "Wasserstein distance (normed)",
+      "threshold": 0.1,
+      "value": 0.07042835964174446,
+      "drifted": false
+    },
+    {
+      "column": "feature_309",
+      "method": "Wasserstein distance (normed)",
+      "threshold": 0.1,
+      "value": 0.031119289391256223,
+      "drifted": false
+    },
+    {
+      "column": "feature_310",
+      "method": "Wasserstein distance (normed)",
+      "threshold": 0.1,
+      "value": 0.05087118252729452,
+      "drifted": false
+    },
+    {
+      "column": "feature_311",
+      "method": "Wasserstein distance (normed)",
+      "threshold": 0.1,
+      "value": 0.023461284759470947,
+      "drifted": false
+    },
+    {
+      "column": "feature_312",
+      "method": "Wasserstein distance (normed)",
+      "threshold": 0.1,
+      "value": 0.034322290242818736,
+      "drifted": false
+    },
+    {
+      "column": "feature_313",
+      "method": "Wasserstein distance (normed)",
+      "threshold": 0.1,
+      "value": 0.0368628287573597,
+      "drifted": false
+    },
+    {
+      "column": "feature_314",
+      "method": "Wasserstein distance (normed)",
+      "threshold": 0.1,
+      "value": 0.020292164235429837,
+      "drifted": false
+    },
+    {
+      "column": "feature_315",
+      "method": "Wasserstein distance (normed)",
+      "threshold": 0.1,
+      "value": 0.028745088447326532,
+      "drifted": false
+    },
+    {
+      "column": "feature_316",
+      "method": "Wasserstein distance (normed)",
+      "threshold": 0.1,
+      "value": 0.024637041833953353,
+      "drifted": false
+    },
+    {
+      "column": "feature_317",
+      "method": "Wasserstein distance (normed)",
+      "threshold": 0.1,
+      "value": 0.02213284090707355,
+      "drifted": false
+    },
+    {
+      "column": "feature_318",
+      "method": "Wasserstein distance (normed)",
+      "threshold": 0.1,
+      "value": 0.020692773225243127,
+      "drifted": false
+    },
+    {
+      "column": "feature_319",
+      "method": "Wasserstein distance (normed)",
+      "threshold": 0.1,
+      "value": 0.028205375690295485,
+      "drifted": false
+    },
+    {
+      "column": "feature_320",
+      "method": "Wasserstein distance (normed)",
+      "threshold": 0.1,
+      "value": 0.019212131363806315,
+      "drifted": false
+    },
+    {
+      "column": "feature_321",
+      "method": "Wasserstein distance (normed)",
+      "threshold": 0.1,
+      "value": 0.07308141728808529,
+      "drifted": false
+    },
+    {
+      "column": "feature_322",
+      "method": "Wasserstein distance (normed)",
+      "threshold": 0.1,
+      "value": 0.026519484648612604,
+      "drifted": false
+    },
+    {
+      "column": "feature_323",
+      "method": "Wasserstein distance (normed)",
+      "threshold": 0.1,
+      "value": 0.018028815351185546,
+      "drifted": false
+    },
+    {
+      "column": "feature_324",
+      "method": "Wasserstein distance (normed)",
+      "threshold": 0.1,
+      "value": 0.03796302766403255,
+      "drifted": false
+    },
+    {
+      "column": "feature_325",
+      "method": "Wasserstein distance (normed)",
+      "threshold": 0.1,
+      "value": 0.033161319130808956,
+      "drifted": false
+    },
+    {
+      "column": "feature_326",
+      "method": "Wasserstein distance (normed)",
+      "threshold": 0.1,
+      "value": 0.03846493102167735,
+      "drifted": false
+    },
+    {
+      "column": "feature_327",
+      "method": "Wasserstein distance (normed)",
+      "threshold": 0.1,
+      "value": 0.06019114609853844,
+      "drifted": false
+    },
+    {
+      "column": "feature_328",
+      "method": "Wasserstein distance (normed)",
+      "threshold": 0.1,
+      "value": 0.029155152259953635,
+      "drifted": false
+    },
+    {
+      "column": "feature_329",
+      "method": "Wasserstein distance (normed)",
+      "threshold": 0.1,
+      "value": 0.019800243360791104,
+      "drifted": false
+    },
+    {
+      "column": "feature_330",
+      "method": "Wasserstein distance (normed)",
+      "threshold": 0.1,
+      "value": 0.022540086223329838,
+      "drifted": false
+    },
+    {
+      "column": "feature_331",
+      "method": "Wasserstein distance (normed)",
+      "threshold": 0.1,
+      "value": 0.022099233894687507,
+      "drifted": false
+    },
+    {
+      "column": "feature_332",
+      "method": "Wasserstein distance (normed)",
+      "threshold": 0.1,
+      "value": 0.03726388775646299,
+      "drifted": false
+    },
+    {
+      "column": "feature_333",
+      "method": "Wasserstein distance (normed)",
+      "threshold": 0.1,
+      "value": 0.058467240287842705,
+      "drifted": false
+    },
+    {
+      "column": "feature_334",
+      "method": "Wasserstein distance (normed)",
+      "threshold": 0.1,
+      "value": 0.0348953070411729,
+      "drifted": false
+    },
+    {
+      "column": "feature_335",
+      "method": "Wasserstein distance (normed)",
+      "threshold": 0.1,
+      "value": 0.029555473597620768,
+      "drifted": false
+    },
+    {
+      "column": "feature_336",
+      "method": "Wasserstein distance (normed)",
+      "threshold": 0.1,
+      "value": 0.053613130151288664,
+      "drifted": false
+    },
+    {
+      "column": "feature_337",
+      "method": "Wasserstein distance (normed)",
+      "threshold": 0.1,
+      "value": 0.018780540734564963,
+      "drifted": false
+    },
+    {
+      "column": "feature_338",
+      "method": "Wasserstein distance (normed)",
+      "threshold": 0.1,
+      "value": 0.02297099481189676,
+      "drifted": false
+    },
+    {
+      "column": "feature_339",
+      "method": "Wasserstein distance (normed)",
+      "threshold": 0.1,
+      "value": 0.03757318498495261,
+      "drifted": false
+    },
+    {
+      "column": "feature_340",
+      "method": "Wasserstein distance (normed)",
+      "threshold": 0.1,
+      "value": 0.06413879191583421,
+      "drifted": false
+    },
+    {
+      "column": "feature_341",
+      "method": "Wasserstein distance (normed)",
+      "threshold": 0.1,
+      "value": 0.0400837914038328,
+      "drifted": false
+    },
+    {
+      "column": "feature_342",
+      "method": "Wasserstein distance (normed)",
+      "threshold": 0.1,
+      "value": 0.07099453123371849,
+      "drifted": false
+    },
+    {
+      "column": "feature_343",
+      "method": "Wasserstein distance (normed)",
+      "threshold": 0.1,
+      "value": 0.04785800526573916,
+      "drifted": false
+    },
+    {
+      "column": "feature_344",
+      "method": "Wasserstein distance (normed)",
+      "threshold": 0.1,
+      "value": 0.08068152496882156,
+      "drifted": false
+    },
+    {
+      "column": "feature_345",
+      "method": "Wasserstein distance (normed)",
+      "threshold": 0.1,
+      "value": 0.01866800436396806,
+      "drifted": false
+    },
+    {
+      "column": "feature_346",
+      "method": "Wasserstein distance (normed)",
+      "threshold": 0.1,
+      "value": 0.031655015377205636,
+      "drifted": false
+    },
+    {
+      "column": "feature_347",
+      "method": "Wasserstein distance (normed)",
+      "threshold": 0.1,
+      "value": 0.06382559810621179,
+      "drifted": false
+    },
+    {
+      "column": "feature_348",
+      "method": "Wasserstein distance (normed)",
+      "threshold": 0.1,
+      "value": 0.027993387871017624,
+      "drifted": false
+    },
+    {
+      "column": "feature_349",
+      "method": "Wasserstein distance (normed)",
+      "threshold": 0.1,
+      "value": 0.03980057862539088,
+      "drifted": false
+    },
+    {
+      "column": "feature_350",
+      "method": "Wasserstein distance (normed)",
+      "threshold": 0.1,
+      "value": 0.02649581068287412,
+      "drifted": false
+    },
+    {
+      "column": "feature_351",
+      "method": "Wasserstein distance (normed)",
+      "threshold": 0.1,
+      "value": 0.03139871295747273,
+      "drifted": false
+    },
+    {
+      "column": "feature_352",
+      "method": "Wasserstein distance (normed)",
+      "threshold": 0.1,
+      "value": 0.051607975925326406,
+      "drifted": false
+    },
+    {
+      "column": "feature_353",
+      "method": "Wasserstein distance (normed)",
+      "threshold": 0.1,
+      "value": 0.01992228905608586,
+      "drifted": false
+    },
+    {
+      "column": "feature_354",
+      "method": "Wasserstein distance (normed)",
+      "threshold": 0.1,
+      "value": 0.01827225541117049,
+      "drifted": false
+    },
+    {
+      "column": "feature_355",
+      "method": "Wasserstein distance (normed)",
+      "threshold": 0.1,
+      "value": 0.018521442995107478,
+      "drifted": false
+    },
+    {
+      "column": "feature_356",
+      "method": "Wasserstein distance (normed)",
+      "threshold": 0.1,
+      "value": 0.03144273899041548,
+      "drifted": false
+    },
+    {
+      "column": "feature_357",
+      "method": "Wasserstein distance (normed)",
+      "threshold": 0.1,
+      "value": 0.09762995496028049,
+      "drifted": false
+    },
+    {
+      "column": "feature_358",
+      "method": "Wasserstein distance (normed)",
+      "threshold": 0.1,
+      "value": 0.04243139301843946,
+      "drifted": false
+    },
+    {
+      "column": "feature_359",
+      "method": "Wasserstein distance (normed)",
+      "threshold": 0.1,
+      "value": 0.04369410196129634,
+      "drifted": false
+    },
+    {
+      "column": "feature_360",
+      "method": "Wasserstein distance (normed)",
+      "threshold": 0.1,
+      "value": 0.027380657239862452,
+      "drifted": false
+    },
+    {
+      "column": "feature_361",
+      "method": "Wasserstein distance (normed)",
+      "threshold": 0.1,
+      "value": 0.051589779181628916,
+      "drifted": false
+    },
+    {
+      "column": "feature_362",
+      "method": "Wasserstein distance (normed)",
+      "threshold": 0.1,
+      "value": 0.036368482568388934,
+      "drifted": false
+    },
+    {
+      "column": "feature_363",
+      "method": "Wasserstein distance (normed)",
+      "threshold": 0.1,
+      "value": 0.038394917450398844,
+      "drifted": false
+    },
+    {
+      "column": "feature_364",
+      "method": "Wasserstein distance (normed)",
+      "threshold": 0.1,
+      "value": 0.07971113551162196,
+      "drifted": false
+    },
+    {
+      "column": "feature_365",
+      "method": "Wasserstein distance (normed)",
+      "threshold": 0.1,
+      "value": 0.02581609494077059,
+      "drifted": false
+    },
+    {
+      "column": "feature_366",
+      "method": "Wasserstein distance (normed)",
+      "threshold": 0.1,
+      "value": 0.06006313438157134,
+      "drifted": false
+    },
+    {
+      "column": "feature_367",
+      "method": "Wasserstein distance (normed)",
+      "threshold": 0.1,
+      "value": 0.018568830289251475,
+      "drifted": false
+    },
+    {
+      "column": "feature_368",
+      "method": "Wasserstein distance (normed)",
+      "threshold": 0.1,
+      "value": 0.0716931646547667,
+      "drifted": false
+    },
+    {
+      "column": "feature_369",
+      "method": "Wasserstein distance (normed)",
+      "threshold": 0.1,
+      "value": 0.036805949733013286,
+      "drifted": false
+    },
+    {
+      "column": "feature_370",
+      "method": "Wasserstein distance (normed)",
+      "threshold": 0.1,
+      "value": 0.08117828261873777,
+      "drifted": false
+    },
+    {
+      "column": "feature_371",
+      "method": "Wasserstein distance (normed)",
+      "threshold": 0.1,
+      "value": 0.021575545150782447,
+      "drifted": false
+    },
+    {
+      "column": "feature_372",
+      "method": "Wasserstein distance (normed)",
+      "threshold": 0.1,
+      "value": 0.025244191458570885,
+      "drifted": false
+    },
+    {
+      "column": "feature_373",
+      "method": "Wasserstein distance (normed)",
+      "threshold": 0.1,
+      "value": 0.019243426625253728,
+      "drifted": false
+    },
+    {
+      "column": "feature_374",
+      "method": "Wasserstein distance (normed)",
+      "threshold": 0.1,
+      "value": 0.024452549906708327,
+      "drifted": false
+    },
+    {
+      "column": "feature_375",
+      "method": "Wasserstein distance (normed)",
+      "threshold": 0.1,
+      "value": 0.020755583430811853,
+      "drifted": false
+    },
+    {
+      "column": "feature_376",
+      "method": "Wasserstein distance (normed)",
+      "threshold": 0.1,
+      "value": 0.025844582818218324,
+      "drifted": false
+    },
+    {
+      "column": "feature_377",
+      "method": "Wasserstein distance (normed)",
+      "threshold": 0.1,
+      "value": 0.02964091349166666,
+      "drifted": false
+    },
+    {
+      "column": "feature_378",
+      "method": "Wasserstein distance (normed)",
+      "threshold": 0.1,
+      "value": 0.01633147513413831,
+      "drifted": false
+    },
+    {
+      "column": "feature_379",
+      "method": "Wasserstein distance (normed)",
+      "threshold": 0.1,
+      "value": 0.04454251166513664,
+      "drifted": false
+    },
+    {
+      "column": "feature_380",
+      "method": "Wasserstein distance (normed)",
+      "threshold": 0.1,
+      "value": 0.036544208364930615,
+      "drifted": false
+    },
+    {
+      "column": "feature_381",
+      "method": "Wasserstein distance (normed)",
+      "threshold": 0.1,
+      "value": 0.031248770693324882,
+      "drifted": false
+    },
+    {
+      "column": "feature_382",
+      "method": "Wasserstein distance (normed)",
+      "threshold": 0.1,
+      "value": 0.02404110482215206,
+      "drifted": false
+    },
+    {
+      "column": "feature_383",
+      "method": "Wasserstein distance (normed)",
+      "threshold": 0.1,
+      "value": 0.02931932499873234,
+      "drifted": false
+    },
+    {
+      "column": "feature_384",
+      "method": "Wasserstein distance (normed)",
+      "threshold": 0.1,
+      "value": 0.06903046140171792,
+      "drifted": false
+    },
+    {
+      "column": "feature_385",
+      "method": "Wasserstein distance (normed)",
+      "threshold": 0.1,
+      "value": 0.025871278917654242,
+      "drifted": false
+    },
+    {
+      "column": "feature_386",
+      "method": "Wasserstein distance (normed)",
+      "threshold": 0.1,
+      "value": 0.06765115264125572,
+      "drifted": false
+    },
+    {
+      "column": "feature_387",
+      "method": "Wasserstein distance (normed)",
+      "threshold": 0.1,
+      "value": 0.03701360623887124,
+      "drifted": false
+    },
+    {
+      "column": "feature_388",
+      "method": "Wasserstein distance (normed)",
+      "threshold": 0.1,
+      "value": 0.07708258761477567,
+      "drifted": false
+    },
+    {
+      "column": "feature_389",
+      "method": "Wasserstein distance (normed)",
+      "threshold": 0.1,
+      "value": 0.04890204440078677,
+      "drifted": false
+    },
+    {
+      "column": "feature_390",
+      "method": "Wasserstein distance (normed)",
+      "threshold": 0.1,
+      "value": 0.022748934511336,
+      "drifted": false
+    },
+    {
+      "column": "feature_391",
+      "method": "Wasserstein distance (normed)",
+      "threshold": 0.1,
+      "value": 0.028086482402248363,
+      "drifted": false
+    },
+    {
+      "column": "feature_392",
+      "method": "Wasserstein distance (normed)",
+      "threshold": 0.1,
+      "value": 0.03731284711198886,
+      "drifted": false
+    },
+    {
+      "column": "feature_393",
+      "method": "Wasserstein distance (normed)",
+      "threshold": 0.1,
+      "value": 0.021924865998659608,
+      "drifted": false
+    },
+    {
+      "column": "feature_394",
+      "method": "Wasserstein distance (normed)",
+      "threshold": 0.1,
+      "value": 0.029542611956415627,
+      "drifted": false
+    },
+    {
+      "column": "feature_395",
+      "method": "Wasserstein distance (normed)",
+      "threshold": 0.1,
+      "value": 0.028059362215632305,
+      "drifted": false
+    },
+    {
+      "column": "feature_396",
+      "method": "Wasserstein distance (normed)",
+      "threshold": 0.1,
+      "value": 0.02039444089141439,
+      "drifted": false
+    },
+    {
+      "column": "feature_397",
+      "method": "Wasserstein distance (normed)",
+      "threshold": 0.1,
+      "value": 0.07468784106425537,
+      "drifted": false
+    },
+    {
+      "column": "feature_398",
+      "method": "Wasserstein distance (normed)",
+      "threshold": 0.1,
+      "value": 0.03608662193965213,
+      "drifted": false
+    },
+    {
+      "column": "feature_399",
+      "method": "Wasserstein distance (normed)",
+      "threshold": 0.1,
+      "value": 0.017364202328347633,
+      "drifted": false
+    },
+    {
+      "column": "feature_400",
+      "method": "Wasserstein distance (normed)",
+      "threshold": 0.1,
+      "value": 0.02693211502285969,
+      "drifted": false
+    },
+    {
+      "column": "feature_401",
+      "method": "Wasserstein distance (normed)",
+      "threshold": 0.1,
+      "value": 0.0333218913658499,
+      "drifted": false
+    },
+    {
+      "column": "feature_402",
+      "method": "Wasserstein distance (normed)",
+      "threshold": 0.1,
+      "value": 0.0316272507633803,
+      "drifted": false
+    },
+    {
+      "column": "feature_403",
+      "method": "Wasserstein distance (normed)",
+      "threshold": 0.1,
+      "value": 0.019594103318732865,
+      "drifted": false
+    },
+    {
+      "column": "feature_404",
+      "method": "Wasserstein distance (normed)",
+      "threshold": 0.1,
+      "value": 0.11336944228089497,
+      "drifted": true
+    },
+    {
+      "column": "feature_405",
+      "method": "Wasserstein distance (normed)",
+      "threshold": 0.1,
+      "value": 0.062010456177247146,
+      "drifted": false
+    },
+    {
+      "column": "feature_406",
+      "method": "Wasserstein distance (normed)",
+      "threshold": 0.1,
+      "value": 0.022330656228286335,
+      "drifted": false
+    },
+    {
+      "column": "feature_407",
+      "method": "Wasserstein distance (normed)",
+      "threshold": 0.1,
+      "value": 1.3149303865504356,
+      "drifted": true
+    },
+    {
+      "column": "feature_408",
+      "method": "Wasserstein distance (normed)",
+      "threshold": 0.1,
+      "value": 0.027882488453740827,
+      "drifted": false
+    },
+    {
+      "column": "feature_409",
+      "method": "Wasserstein distance (normed)",
+      "threshold": 0.1,
+      "value": 0.029739572637867966,
+      "drifted": false
+    },
+    {
+      "column": "feature_410",
+      "method": "Wasserstein distance (normed)",
+      "threshold": 0.1,
+      "value": 0.031871829292665535,
+      "drifted": false
+    },
+    {
+      "column": "feature_411",
+      "method": "Wasserstein distance (normed)",
+      "threshold": 0.1,
+      "value": 0.03415352267950275,
+      "drifted": false
+    },
+    {
+      "column": "feature_412",
+      "method": "Wasserstein distance (normed)",
+      "threshold": 0.1,
+      "value": 0.0900609278536337,
+      "drifted": false
+    },
+    {
+      "column": "feature_413",
+      "method": "Wasserstein distance (normed)",
+      "threshold": 0.1,
+      "value": 0.03622860445230068,
+      "drifted": false
+    },
+    {
+      "column": "feature_414",
+      "method": "Wasserstein distance (normed)",
+      "threshold": 0.1,
+      "value": 0.03369975730488473,
+      "drifted": false
+    },
+    {
+      "column": "feature_415",
+      "method": "Wasserstein distance (normed)",
+      "threshold": 0.1,
+      "value": 0.03718610182936912,
+      "drifted": false
+    },
+    {
+      "column": "feature_416",
+      "method": "Wasserstein distance (normed)",
+      "threshold": 0.1,
+      "value": 0.028234344086220844,
+      "drifted": false
+    },
+    {
+      "column": "feature_417",
+      "method": "Wasserstein distance (normed)",
+      "threshold": 0.1,
+      "value": 0.03751222174094312,
+      "drifted": false
+    },
+    {
+      "column": "feature_418",
+      "method": "Wasserstein distance (normed)",
+      "threshold": 0.1,
+      "value": 0.02065480955595641,
+      "drifted": false
+    },
+    {
+      "column": "feature_419",
+      "method": "Wasserstein distance (normed)",
+      "threshold": 0.1,
+      "value": 0.029276043915229307,
+      "drifted": false
+    },
+    {
+      "column": "feature_420",
+      "method": "Wasserstein distance (normed)",
+      "threshold": 0.1,
+      "value": 0.04641266474706601,
+      "drifted": false
+    },
+    {
+      "column": "feature_421",
+      "method": "Wasserstein distance (normed)",
+      "threshold": 0.1,
+      "value": 0.025895419820136156,
+      "drifted": false
+    },
+    {
+      "column": "feature_422",
+      "method": "Wasserstein distance (normed)",
+      "threshold": 0.1,
+      "value": 0.0414223180145961,
+      "drifted": false
+    },
+    {
+      "column": "feature_423",
+      "method": "Wasserstein distance (normed)",
+      "threshold": 0.1,
+      "value": 0.04728876690928431,
+      "drifted": false
+    },
+    {
+      "column": "feature_424",
+      "method": "Wasserstein distance (normed)",
+      "threshold": 0.1,
+      "value": 0.04506812272664005,
+      "drifted": false
+    },
+    {
+      "column": "feature_425",
+      "method": "Wasserstein distance (normed)",
+      "threshold": 0.1,
+      "value": 0.04781173451710746,
+      "drifted": false
+    },
+    {
+      "column": "feature_426",
+      "method": "Wasserstein distance (normed)",
+      "threshold": 0.1,
+      "value": 0.027913409203655506,
+      "drifted": false
+    },
+    {
+      "column": "feature_427",
+      "method": "Wasserstein distance (normed)",
+      "threshold": 0.1,
+      "value": 0.05402990767678281,
+      "drifted": false
+    },
+    {
+      "column": "feature_428",
+      "method": "Wasserstein distance (normed)",
+      "threshold": 0.1,
+      "value": 0.03969117222740855,
+      "drifted": false
+    },
+    {
+      "column": "feature_429",
+      "method": "Wasserstein distance (normed)",
+      "threshold": 0.1,
+      "value": 0.023119907039772333,
+      "drifted": false
+    },
+    {
+      "column": "feature_430",
+      "method": "Wasserstein distance (normed)",
+      "threshold": 0.1,
+      "value": 0.02733832487292457,
+      "drifted": false
+    },
+    {
+      "column": "feature_431",
+      "method": "Wasserstein distance (normed)",
+      "threshold": 0.1,
+      "value": 0.048826089343368566,
+      "drifted": false
+    },
+    {
+      "column": "feature_432",
+      "method": "Wasserstein distance (normed)",
+      "threshold": 0.1,
+      "value": 0.0174322110029364,
+      "drifted": false
+    },
+    {
+      "column": "feature_433",
+      "method": "Wasserstein distance (normed)",
+      "threshold": 0.1,
+      "value": 0.034265552928673074,
+      "drifted": false
+    },
+    {
+      "column": "feature_434",
+      "method": "Wasserstein distance (normed)",
+      "threshold": 0.1,
+      "value": 0.040352402410492226,
+      "drifted": false
+    },
+    {
+      "column": "feature_435",
+      "method": "Wasserstein distance (normed)",
+      "threshold": 0.1,
+      "value": 0.020160122885822144,
+      "drifted": false
+    },
+    {
+      "column": "feature_436",
+      "method": "Wasserstein distance (normed)",
+      "threshold": 0.1,
+      "value": 0.0440013700198592,
+      "drifted": false
+    },
+    {
+      "column": "feature_437",
+      "method": "Wasserstein distance (normed)",
+      "threshold": 0.1,
+      "value": 0.028760146076989446,
+      "drifted": false
+    },
+    {
+      "column": "feature_438",
+      "method": "Wasserstein distance (normed)",
+      "threshold": 0.1,
+      "value": 0.04604724406529551,
+      "drifted": false
+    },
+    {
+      "column": "feature_439",
+      "method": "Wasserstein distance (normed)",
+      "threshold": 0.1,
+      "value": 0.03874099230520868,
+      "drifted": false
+    },
+    {
+      "column": "feature_440",
+      "method": "Wasserstein distance (normed)",
+      "threshold": 0.1,
+      "value": 0.038332553086215235,
+      "drifted": false
+    },
+    {
+      "column": "feature_441",
+      "method": "Wasserstein distance (normed)",
+      "threshold": 0.1,
+      "value": 0.017462905964304526,
+      "drifted": false
+    },
+    {
+      "column": "feature_442",
+      "method": "Wasserstein distance (normed)",
+      "threshold": 0.1,
+      "value": 0.026156544607976125,
+      "drifted": false
+    },
+    {
+      "column": "feature_443",
+      "method": "Wasserstein distance (normed)",
+      "threshold": 0.1,
+      "value": 0.01918317639043574,
+      "drifted": false
+    },
+    {
+      "column": "feature_444",
+      "method": "Wasserstein distance (normed)",
+      "threshold": 0.1,
+      "value": 0.06665456647031374,
+      "drifted": false
+    },
+    {
+      "column": "feature_445",
+      "method": "Wasserstein distance (normed)",
+      "threshold": 0.1,
+      "value": 0.04614339366844849,
+      "drifted": false
+    },
+    {
+      "column": "feature_446",
+      "method": "Wasserstein distance (normed)",
+      "threshold": 0.1,
+      "value": 0.06124475467203695,
+      "drifted": false
+    },
+    {
+      "column": "feature_447",
+      "method": "Wasserstein distance (normed)",
+      "threshold": 0.1,
+      "value": 0.03682577591123895,
+      "drifted": false
+    },
+    {
+      "column": "feature_448",
+      "method": "Wasserstein distance (normed)",
+      "threshold": 0.1,
+      "value": 0.03336267666324448,
+      "drifted": false
+    },
+    {
+      "column": "feature_449",
+      "method": "Wasserstein distance (normed)",
+      "threshold": 0.1,
+      "value": 0.02912436420247605,
+      "drifted": false
+    },
+    {
+      "column": "feature_450",
+      "method": "Wasserstein distance (normed)",
+      "threshold": 0.1,
+      "value": 0.04510679365075874,
+      "drifted": false
+    },
+    {
+      "column": "feature_451",
+      "method": "Wasserstein distance (normed)",
+      "threshold": 0.1,
+      "value": 0.045058240388528424,
+      "drifted": false
+    },
+    {
+      "column": "feature_452",
+      "method": "Wasserstein distance (normed)",
+      "threshold": 0.1,
+      "value": 0.02620471334672536,
+      "drifted": false
+    },
+    {
+      "column": "feature_453",
+      "method": "Wasserstein distance (normed)",
+      "threshold": 0.1,
+      "value": 0.02866056530849817,
+      "drifted": false
+    },
+    {
+      "column": "feature_454",
+      "method": "Wasserstein distance (normed)",
+      "threshold": 0.1,
+      "value": 0.03273807509696204,
+      "drifted": false
+    },
+    {
+      "column": "feature_455",
+      "method": "Wasserstein distance (normed)",
+      "threshold": 0.1,
+      "value": 0.020204287197964237,
+      "drifted": false
+    },
+    {
+      "column": "feature_456",
+      "method": "Wasserstein distance (normed)",
+      "threshold": 0.1,
+      "value": 0.030620133399826745,
+      "drifted": false
+    },
+    {
+      "column": "feature_457",
+      "method": "Wasserstein distance (normed)",
+      "threshold": 0.1,
+      "value": 0.9947643226333279,
+      "drifted": true
+    },
+    {
+      "column": "feature_458",
+      "method": "Wasserstein distance (normed)",
+      "threshold": 0.1,
+      "value": 0.02519842595599339,
+      "drifted": false
+    },
+    {
+      "column": "feature_459",
+      "method": "Wasserstein distance (normed)",
+      "threshold": 0.1,
+      "value": 0.049046068871562,
+      "drifted": false
+    },
+    {
+      "column": "feature_460",
+      "method": "Wasserstein distance (normed)",
+      "threshold": 0.1,
+      "value": 0.03602008183711671,
+      "drifted": false
+    },
+    {
+      "column": "feature_461",
+      "method": "Wasserstein distance (normed)",
+      "threshold": 0.1,
+      "value": 0.017856680632971498,
+      "drifted": false
+    },
+    {
+      "column": "feature_462",
+      "method": "Wasserstein distance (normed)",
+      "threshold": 0.1,
+      "value": 0.01996824411723156,
+      "drifted": false
+    },
+    {
+      "column": "feature_463",
+      "method": "Wasserstein distance (normed)",
+      "threshold": 0.1,
+      "value": 0.02325444686887646,
+      "drifted": false
+    },
+    {
+      "column": "feature_464",
+      "method": "Wasserstein distance (normed)",
+      "threshold": 0.1,
+      "value": 0.021845829897824354,
+      "drifted": false
+    },
+    {
+      "column": "feature_465",
+      "method": "Wasserstein distance (normed)",
+      "threshold": 0.1,
+      "value": 0.047412331270715674,
+      "drifted": false
+    },
+    {
+      "column": "feature_466",
+      "method": "Wasserstein distance (normed)",
+      "threshold": 0.1,
+      "value": 0.012270369481795548,
+      "drifted": false
+    },
+    {
+      "column": "feature_467",
+      "method": "Wasserstein distance (normed)",
+      "threshold": 0.1,
+      "value": 0.01536792570562342,
+      "drifted": false
+    },
+    {
+      "column": "feature_468",
+      "method": "Wasserstein distance (normed)",
+      "threshold": 0.1,
+      "value": 0.025594100568824243,
+      "drifted": false
+    },
+    {
+      "column": "feature_469",
+      "method": "Wasserstein distance (normed)",
+      "threshold": 0.1,
+      "value": 0.021472152874588816,
+      "drifted": false
+    },
+    {
+      "column": "feature_470",
+      "method": "Wasserstein distance (normed)",
+      "threshold": 0.1,
+      "value": 0.019338356876919406,
+      "drifted": false
+    },
+    {
+      "column": "feature_471",
+      "method": "Wasserstein distance (normed)",
+      "threshold": 0.1,
+      "value": 0.025253285102500748,
+      "drifted": false
+    },
+    {
+      "column": "feature_472",
+      "method": "Wasserstein distance (normed)",
+      "threshold": 0.1,
+      "value": 0.025980579278625727,
+      "drifted": false
+    },
+    {
+      "column": "feature_473",
+      "method": "Wasserstein distance (normed)",
+      "threshold": 0.1,
+      "value": 0.02656148288905042,
+      "drifted": false
+    },
+    {
+      "column": "feature_474",
+      "method": "Wasserstein distance (normed)",
+      "threshold": 0.1,
+      "value": 0.036162872267224,
+      "drifted": false
+    },
+    {
+      "column": "feature_475",
+      "method": "Wasserstein distance (normed)",
+      "threshold": 0.1,
+      "value": 0.02966875926729989,
+      "drifted": false
+    },
+    {
+      "column": "feature_476",
+      "method": "Wasserstein distance (normed)",
+      "threshold": 0.1,
+      "value": 0.03530418073676237,
+      "drifted": false
+    },
+    {
+      "column": "feature_477",
+      "method": "Wasserstein distance (normed)",
+      "threshold": 0.1,
+      "value": 0.023433421241238487,
+      "drifted": false
+    },
+    {
+      "column": "feature_478",
+      "method": "Wasserstein distance (normed)",
+      "threshold": 0.1,
+      "value": 0.0321712037744823,
+      "drifted": false
+    },
+    {
+      "column": "feature_479",
+      "method": "Wasserstein distance (normed)",
+      "threshold": 0.1,
+      "value": 0.018510606285800705,
+      "drifted": false
+    },
+    {
+      "column": "feature_480",
+      "method": "Wasserstein distance (normed)",
+      "threshold": 0.1,
+      "value": 0.02606369465939073,
+      "drifted": false
+    },
+    {
+      "column": "feature_481",
+      "method": "Wasserstein distance (normed)",
+      "threshold": 0.1,
+      "value": 0.046197471044366924,
+      "drifted": false
+    },
+    {
+      "column": "feature_482",
+      "method": "Wasserstein distance (normed)",
+      "threshold": 0.1,
+      "value": 0.028124303433537813,
+      "drifted": false
+    },
+    {
+      "column": "feature_483",
+      "method": "Wasserstein distance (normed)",
+      "threshold": 0.1,
+      "value": 0.03551475321203632,
+      "drifted": false
+    },
+    {
+      "column": "feature_484",
+      "method": "Wasserstein distance (normed)",
+      "threshold": 0.1,
+      "value": 0.03225110266185636,
+      "drifted": false
+    },
+    {
+      "column": "feature_485",
+      "method": "Wasserstein distance (normed)",
+      "threshold": 0.1,
+      "value": 0.02822501319466556,
+      "drifted": false
+    },
+    {
+      "column": "feature_486",
+      "method": "Wasserstein distance (normed)",
+      "threshold": 0.1,
+      "value": 0.04133056655586257,
+      "drifted": false
+    },
+    {
+      "column": "feature_487",
+      "method": "Wasserstein distance (normed)",
+      "threshold": 0.1,
+      "value": 0.06599747192093917,
+      "drifted": false
+    },
+    {
+      "column": "feature_488",
+      "method": "Wasserstein distance (normed)",
+      "threshold": 0.1,
+      "value": 0.02252984868048285,
+      "drifted": false
+    },
+    {
+      "column": "feature_489",
+      "method": "Wasserstein distance (normed)",
+      "threshold": 0.1,
+      "value": 0.024251725997177103,
+      "drifted": false
+    },
+    {
+      "column": "feature_490",
+      "method": "Wasserstein distance (normed)",
+      "threshold": 0.1,
+      "value": 0.01874373708568546,
+      "drifted": false
+    },
+    {
+      "column": "feature_491",
+      "method": "Wasserstein distance (normed)",
+      "threshold": 0.1,
+      "value": 0.11499662496055461,
+      "drifted": true
+    },
+    {
+      "column": "feature_492",
+      "method": "Wasserstein distance (normed)",
+      "threshold": 0.1,
+      "value": 0.02169047057988283,
+      "drifted": false
+    },
+    {
+      "column": "feature_493",
+      "method": "Wasserstein distance (normed)",
+      "threshold": 0.1,
+      "value": 0.03763739352964689,
+      "drifted": false
+    },
+    {
+      "column": "feature_494",
+      "method": "Wasserstein distance (normed)",
+      "threshold": 0.1,
+      "value": 0.9200270393980834,
+      "drifted": true
+    },
+    {
+      "column": "feature_495",
+      "method": "Wasserstein distance (normed)",
+      "threshold": 0.1,
+      "value": 0.0629168920594759,
+      "drifted": false
+    },
+    {
+      "column": "feature_496",
+      "method": "Wasserstein distance (normed)",
+      "threshold": 0.1,
+      "value": 0.01451756319579241,
+      "drifted": false
+    },
+    {
+      "column": "feature_497",
+      "method": "Wasserstein distance (normed)",
+      "threshold": 0.1,
+      "value": 0.024345577455132057,
+      "drifted": false
+    },
+    {
+      "column": "feature_498",
+      "method": "Wasserstein distance (normed)",
+      "threshold": 0.1,
+      "value": 0.032324103595170156,
+      "drifted": false
+    },
+    {
+      "column": "feature_499",
+      "method": "Wasserstein distance (normed)",
+      "threshold": 0.1,
+      "value": 0.03484796845390443,
+      "drifted": false
+    },
+    {
+      "column": "feature_500",
+      "method": "Wasserstein distance (normed)",
+      "threshold": 0.1,
+      "value": 0.042655727207485485,
+      "drifted": false
+    },
+    {
+      "column": "feature_501",
+      "method": "Wasserstein distance (normed)",
+      "threshold": 0.1,
+      "value": 0.10692274529505724,
+      "drifted": true
+    },
+    {
+      "column": "feature_502",
+      "method": "Wasserstein distance (normed)",
+      "threshold": 0.1,
+      "value": 0.023787363341649433,
+      "drifted": false
+    },
+    {
+      "column": "feature_503",
+      "method": "Wasserstein distance (normed)",
+      "threshold": 0.1,
+      "value": 0.04374278935091666,
+      "drifted": false
+    },
+    {
+      "column": "feature_504",
+      "method": "Wasserstein distance (normed)",
+      "threshold": 0.1,
+      "value": 0.03007446816505464,
+      "drifted": false
+    },
+    {
+      "column": "feature_505",
+      "method": "Wasserstein distance (normed)",
+      "threshold": 0.1,
+      "value": 0.023586860833821756,
+      "drifted": false
+    },
+    {
+      "column": "feature_506",
+      "method": "Wasserstein distance (normed)",
+      "threshold": 0.1,
+      "value": 0.19366764944125162,
+      "drifted": true
+    },
+    {
+      "column": "feature_507",
+      "method": "Wasserstein distance (normed)",
+      "threshold": 0.1,
+      "value": 0.03322635052604155,
+      "drifted": false
+    },
+    {
+      "column": "feature_508",
+      "method": "Wasserstein distance (normed)",
+      "threshold": 0.1,
+      "value": 0.03351493940141046,
+      "drifted": false
+    },
+    {
+      "column": "feature_509",
+      "method": "Wasserstein distance (normed)",
+      "threshold": 0.1,
+      "value": 0.021822137470527605,
+      "drifted": false
+    },
+    {
+      "column": "feature_510",
+      "method": "Wasserstein distance (normed)",
+      "threshold": 0.1,
+      "value": 0.06499494941985093,
+      "drifted": false
+    },
+    {
+      "column": "feature_511",
+      "method": "Wasserstein distance (normed)",
+      "threshold": 0.1,
+      "value": 0.034650483150288694,
+      "drifted": false
+    },
+    {
+      "column": "prediction",
+      "method": "Jensen-Shannon distance",
+      "threshold": 0.1,
+      "value": 0.036557169993072104,
+      "drifted": false
+    }
+  ],
+  "quality": {
+    "metric": "f1_macro",
+    "reference": 0.8922,
+    "current": 0.8914,
+    "drop": 0.0007
+  },
+  "alerts": [],
+  "action": "наблюдать",
+  "smoke": false
+}

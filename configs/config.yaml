@@ -609,11 +609,16 @@ evaluation:
 monitoring:
   # с чем сравниваем: train | val
   reference: train
-  # Симуляция сдвига для отчёта о дрейфе: применяется к test-части
-  shift: []
+  # Симуляция сдвига признаков изображений: применяется к test-части
+  shift:
+    - { column: feature_265, kind: scale, factor: 2.0 }
+    - { column: feature_111, kind: scale, factor: 2.0 }
+    - { column: feature_494, kind: scale, factor: 2.0 }
+    - { column: feature_457, kind: scale, factor: 2.0 }
+    - { column: feature_407, kind: scale, factor: 2.0 }
   alerts:
     drift_share: 0.3        # доля «уплывших» колонок, после которой поднимаем тревогу
-    metric_drop: 0.05       # падение основной метрики, после которого переобучаем
+    metric_drop: 0.05       # падение основной метрики, после которого переобучиваем
 
 # Быстрый прогон для CI и тестов: uv run python -m mlproject.train --smoke
 smoke:
